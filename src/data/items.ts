@@ -1,6 +1,7 @@
 import { CAVE_ITEMS } from './cave-items';
 import { DEV_ITEMS } from './dev-items';
 import { FISHING_ITEMS } from './fishing-items';
+import { MARKET_ITEMS } from './market-items';
 import { IDEA_ITEMS } from './idea-items';
 import { BOAT_ITEMS } from './boat-items';
 import { ISLE_ITEMS } from './isle-items';
@@ -266,6 +267,8 @@ export const ITEMS: readonly ItemDef[] = [
   ...DEV_ITEMS,
   // --- Ideaviestien palkinto: Tykkäysmiekka (data/idea-items.ts) ---
   ...IDEA_ITEMS,
+  // --- Markkinapäivien tavarat (data/market-items.ts) ---
+  ...MARKET_ITEMS,
 ];
 
 /** Varustepaikat repussa tässä järjestyksessä: käsi (ase), vartalo (vaatteet), kaula (koru). */

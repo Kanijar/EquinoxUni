@@ -15,6 +15,8 @@ import { MONSTER_SPRITES } from './sprites-monsters';
 import { QUEST_ITEM_SPRITES } from './sprites-quest-items';
 import { TILE_SPRITES } from './sprites-tiles';
 import { UI_SPRITES } from './sprites-ui';
+import { MARKET_SPRITES } from './sprites-market';
+import { MARKET_GEAR_SPRITES } from './sprites-market-gear';
 import type { SpriteDef } from './types';
 
 // Kaikki pikselispritet yhdessä listassa. Hahmot: sprites-characters.ts,
@@ -26,6 +28,7 @@ import type { SpriteDef } from './types';
 // Excalibur ja loitsukirjat): sprites-cave.ts. Sankarin talo ja pokaali: sprites-house.ts.
 // Dev-varusteet: sprites-dev-items.ts.
 // Ideaviestit (Tykkäysmiekka, sydän ja puhekupla): sprites-ideas.ts.
+// Markkinapäivät (kojut, herkut ja juomat): sprites-market.ts, aseet ja varusteet: sprites-market-gear.ts.
 export const SPRITES: readonly SpriteDef[] = [
   ...CHARACTER_SPRITES,
   ...BOSS_SPRITES,
@@ -44,4 +47,6 @@ export const SPRITES: readonly SpriteDef[] = [
   ...HOUSE_SPRITES,
   ...DEV_ITEM_SPRITES,
   ...IDEA_SPRITES,
+  ...MARKET_SPRITES,
+  ...MARKET_GEAR_SPRITES,
 ];

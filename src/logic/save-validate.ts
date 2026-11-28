@@ -11,6 +11,7 @@ import { readLook } from './hero-look';
 import { cleanHeroName } from './hero-name';
 import { isHeroId, newHeroId } from './leaderboard';
 import { playerStats, type GameState } from './game-state';
+import { readMarketMs } from './market';
 import { readMerchantMs } from './merchant-route';
 import { mapEnemyRespawnMs, type RespawnTimer } from './respawn';
 import { readIsles } from './sailing';
@@ -206,6 +207,7 @@ export function readGameState(value: unknown): GameState | null {
     coins: readCount(value['coins']),
     bonusSkillPoints: readCount(value['bonusSkillPoints']),
     merchantMs: readMerchantMs(value['merchantMs']),
+    marketMs: readMarketMs(value['marketMs']),
     stairSteps: readStairSteps(value['stairSteps']),
     bait: readBait(value['bait']),
     sailing: value['sailing'] === true,

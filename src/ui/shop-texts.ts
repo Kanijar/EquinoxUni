@@ -6,12 +6,16 @@ import { TEXT } from '../i18n/text';
 import { spellPower } from '../logic/magic';
 import { buyCount, type ShopMode } from '../logic/shop';
 import { findRod } from '../logic/fishing-gear';
+import { isMarketStall } from '../logic/market';
 
 // Kaupan tekstit kauppiaan ja tavaran mukaan (scenes/shop-scene.ts): otsikko ja tervehdys
-// (kulkeva kauppias, venekauppa tai Noita), keltainen lisätieto ja ostoviesti.
+// (kulkeva kauppias, venekauppa, Noita tai markkinakoju), keltainen lisätieto ja ostoviesti.
 
 /** Kaupan otsikko. */
 export function keeperTitle(keeper: ShopKeeperDef): string {
+  if (isMarketStall(keeper)) {
+    return TEXT.market.stallTitle(keeper.name);
+  }
   if (keeper.id === BOAT_SHOP.id) {
     return TEXT.boat.shopTitle;
   }
@@ -23,6 +27,10 @@ export function keeperGreeting(keeper: ShopKeeperDef, mode: ShopMode): string {
   const name = keeper.name;
   if (mode === 'sell') {
     return TEXT.shop.greetSell(name);
+  }
+  const stallGreeting = TEXT.market.stallGreet[keeper.id];
+  if (stallGreeting) {
+    return stallGreeting;
   }
   if (keeper.id === BOAT_SHOP.id) {
     return TEXT.boat.shopGreet(name);

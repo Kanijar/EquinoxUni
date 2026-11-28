@@ -1,6 +1,7 @@
 import { TILE_SIZE } from '../config/game-config';
 import { FINAL_BOSS } from '../data/boss';
 import { CAVE } from '../data/cave';
+import { MARKET } from '../data/market';
 import type { MinimapMarkerKind } from '../data/minimap';
 import { START_TOWN } from '../data/towns';
 import type { TerrainId, WorldDef } from '../data/types';
@@ -83,7 +84,7 @@ export function heroTile(state: Pick<GameState, 'position'>, world: WorldDef): V
 }
 
 /**
- * Minikartan merkit piirtojärjestyksessä: kylät, Ossi Ketola kraatterissa, avattu luola,
+ * Minikartan merkit piirtojärjestyksessä: kylät, Markkinatori, Ossi Ketola kraatterissa, avattu luola,
  * kulkeva kauppias, herännyt loppuboss ja viimeisenä (päällimmäisenä) sankari.
  */
 export function minimapMarkers(state: MinimapState, world: WorldDef): MinimapMarker[] {
@@ -91,7 +92,11 @@ export function minimapMarkers(state: MinimapState, world: WorldDef): MinimapMar
     .map(townTile)
     .filter((tile) => !isHiddenIsle(world, state.isles, tile))
     .map((tile): MinimapMarker => ({ kind: 'town', tile }));
-  const markers: MinimapMarker[] = [...towns, { kind: 'ossi', tile: VOLCANO_STAIRS.goal }];
+  const markers: MinimapMarker[] = [
+    ...towns,
+    { kind: 'market', tile: pointTile(MARKET) },
+    { kind: 'ossi', tile: VOLCANO_STAIRS.goal },
+  ];
   if (isCaveOpen(state)) {
     markers.push({ kind: 'cave', tile: pointTile(CAVE) });
   }

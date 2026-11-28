@@ -9,6 +9,7 @@ import { HeroScene } from './scenes/hero-scene';
 import { HouseScene } from './scenes/house-scene';
 import { IdeasScene } from './scenes/ideas-scene';
 import { MapScene } from './scenes/map-scene';
+import { MarketScene } from './scenes/market-scene';
 import { MenuScene } from './scenes/menu-scene';
 import { QuestScene } from './scenes/quest-scene';
 import { SavesScene } from './scenes/saves-scene';
@@ -54,6 +55,7 @@ new Phaser.Game({
     QuestScene,
     ShopScene,
     CaveScene,
+    MarketScene,
     HouseScene,
     IdeasScene,
     MapScene,

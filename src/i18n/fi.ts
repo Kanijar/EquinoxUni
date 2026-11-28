@@ -25,6 +25,7 @@ import { FI_FISHING } from './fi-fishing';
 import { FI_HOUSE } from './fi-house';
 import { FI_IDEAS } from './fi-ideas';
 import { FI_MAP } from './fi-map';
+import { FI_MARKET } from './fi-market';
 import type { Language } from './language';
 
 // Kaikki pelaajalle näkyvät tekstit suomeksi. Älä kirjoita tekstejä suoraan koodiin,
@@ -348,6 +349,8 @@ export const FI = {
   cave: FI_CAVE,
   /** Sankarin talo ja 10 parhaan lista (data/house.ts, i18n/fi-house.ts). */
   house: FI_HOUSE,
+  /** Markkinapäivät (data/market.ts, i18n/fi-market.ts). */
+  market: FI_MARKET,
   /** Ideaviestit alkuruudun IDEAT-napista (i18n/fi-ideas.ts). */
   ideas: FI_IDEAS,
   /** Minikartta ja iso kartta (i18n/fi-map.ts). */

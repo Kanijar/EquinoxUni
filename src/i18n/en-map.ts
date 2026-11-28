@@ -8,6 +8,7 @@ export const EN_MAP = {
   hero: 'You',
   town: 'Village',
   cave: 'Cave',
+  market: 'Market Square',
   merchant: (name: string): string => `Merchant ${name}`,
   islesHint: 'Islands appear on the map when you find them by boat.',
 };

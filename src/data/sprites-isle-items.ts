@@ -5,7 +5,7 @@ import type { SpriteDef } from './types';
 // eri väreillä.
 
 /** Miekka vinossa: k ääriviiva, w kiilto, s terä, g väistin, h kahva. */
-const SWORD_ROWS = [
+export const SWORD_ROWS = [
   '................',
   '.............kk.',
   '............kwk.',
@@ -25,7 +25,7 @@ const SWORD_ROWS = [
 ];
 
 /** Haarniska tai liivi: k ääriviiva, r pääväri, R tumma, o kiilto. */
-const ARMOR_ROWS = [
+export const ARMOR_ROWS = [
   '................',
   '................',
   '....kkk..kkk....',
@@ -45,7 +45,7 @@ const ARMOR_ROWS = [
 ];
 
 /** Viitta: k ääriviiva, c kangas, C reunus, y solki. */
-const CLOAK_ROWS = [
+export const CLOAK_ROWS = [
   '................',
   '.....kkkkkk.....',
   '....kccyycck....',
@@ -65,7 +65,7 @@ const CLOAK_ROWS = [
 ];
 
 /** Koru ketjussa: c ketju, b reuna, C kivi, w kiilto. */
-const CHARM_ROWS = [
+export const CHARM_ROWS = [
   '................',
   '................',
   '...cc......cc...',

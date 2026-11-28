@@ -55,6 +55,14 @@ export const GEAR_LOOKS: Readonly<Record<string, GearLook>> = {
   'dev-sword': weapon('greatsword', '#e8ffff', '#ff3fd8', '#ffd23f'),
   // Ideaviestien palkinto (data/idea-items.ts): vaaleanpunainen terä ja punainen sydän.
   'like-sword': weapon('sword', '#ff7ab8', '#e0303a', '#ffd23f'),
+  // Markkinapäivien aseet (data/market-items.ts)
+  pitchfork: weapon('spear', '#c9d2dc', '#c9d2dc', '#a8763e'),
+  'anchor-hammer': weapon('hammer', '#8a929e', '#1c3f8f', '#a8763e'),
+  'star-wand': weapon('staff', '#ffe066', '#ffb020', '#7a3ab0'),
+  'gold-cutlass': weapon('saber', '#ffd23f', '#e0303a', '#4a2a10'),
+  'phantom-blade': weapon('sword', '#9fffe0', '#5a5a7a', '#2a2a3a'),
+  'icicle-sword': weapon('sword', '#bfe6ff', '#3fd0ff', '#4a5a6a'),
+  'thunder-hammer': weapon('hammer', '#3a4a8a', '#ffe066', '#c8d0dc'),
   // Vartalolla
   'robber-clothes': armor('clothes', '#3a3f4a', '#5a3a1a'),
   'king-cloak': armor('cloak', '#6a3a86', '#ffd23f'),
@@ -71,6 +79,12 @@ export const GEAR_LOOKS: Readonly<Record<string, GearLook>> = {
   'crystal-armor': armor('plate', '#c8a0ff', '#8a4ad0'),
   'storm-cloak': armor('cloak', '#2a3a8a', '#ffe066'),
   'dev-armor': armor('pauldrons', '#1a1030', '#3fffe0'),
+  // Markkinapäivien vartalovarusteet
+  'merchant-coat': armor('cloak', '#a8283a', '#ffd23f'),
+  'life-vest': armor('vest', '#ff7a1a', '#ffffff'),
+  'star-cloak': armor('cloak', '#2a2a7a', '#ffe066'),
+  'twilight-veil': armor('cloak', '#5a5a7a', '#a890d0'),
+  'tempest-armor': armor('plate', '#2a3a8a', '#ffe066'),
   // Kaulassa
   'tooth-necklace': charm('#8a5a2a', '#f4f0e0'),
   'bog-stone': charm('#5a4a2a', '#4f9a4a'),
@@ -84,6 +98,11 @@ export const GEAR_LOOKS: Readonly<Record<string, GearLook>> = {
   'shadow-amulet': charm('#5a5a6a', '#8a4ad0'),
   'snowflake-charm': charm('#c8d0dc', '#bfe6ff'),
   'storm-heart': charm('#c8d0dc', '#ffe066'),
+  // Markkinapäivien korut
+  'horseshoe-charm': charm('#ffd23f', '#a8b0bc'),
+  'coin-charm': charm('#e0b040', '#ffd23f'),
+  'parrot-charm': charm('#ffd23f', '#e0303a'),
+  'aurora-charm': charm('#c8d0dc', '#4fe0a0'),
   'dev-amulet': charm('#ffd23f', '#ff3fd8', 'star'),
 };
 
