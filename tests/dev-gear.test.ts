@@ -101,5 +101,6 @@ describe('dev-varusteet', () => {
     expect(GEAR_LOOKS['dev-sword']).toMatchObject({ slot: 'hand', shape: 'greatsword' });
     expect(GEAR_LOOKS['dev-armor']).toMatchObject({ slot: 'body', shape: 'pauldrons' });
     expect(GEAR_LOOKS['dev-amulet']).toMatchObject({ slot: 'neck', shape: 'star' });
+    expect(GEAR_LOOKS['dev-crown']).toMatchObject({ slot: 'head', shape: 'crown' });
   });
 });

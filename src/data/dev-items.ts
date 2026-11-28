@@ -11,6 +11,16 @@ import type { GearItemDef } from './types';
 
 export const DEV_ITEMS: readonly GearItemDef[] = [
   {
+    // Kultainen kruunu neonjalokivillä: parempi kuin Jääkypärä ja Lohikäärmekypärä.
+    id: 'dev-crown',
+    name: 'Dev-kruunu',
+    description: 'Pelin tekijöiden kruunu. Voimakkain kypärä!',
+    kind: 'gear',
+    sprite: 'dev-crown',
+    slot: 'head',
+    bonus: { defense: 20, maxHp: 100, critPercent: 10 },
+  },
+  {
     // Hehkuva neonmiekka: parempi kuin Excalibur (hyökkäys 40, tarkkuus 12, maagia 3).
     id: 'dev-sword',
     name: 'Dev-miekka',

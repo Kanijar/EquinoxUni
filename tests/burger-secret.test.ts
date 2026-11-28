@@ -31,12 +31,19 @@ describe('alkuruudun salainen burgeri', () => {
     const state = createNewGame();
     const gained = eatBurger(state);
     expect(state.equipped).toEqual({
+      head: 'dev-crown',
       hand: 'dev-sword',
       body: 'dev-armor',
       neck: 'dev-amulet',
     });
     expect(state.inventory['bugatti-keys']).toBe(1);
-    expect(gained.items).toEqual(['dev-sword', 'dev-armor', 'dev-amulet', 'bugatti-keys']);
+    expect(gained.items).toEqual([
+      'dev-crown',
+      'dev-sword',
+      'dev-armor',
+      'dev-amulet',
+      'bugatti-keys',
+    ]);
     expect(gained.coins).toBe(1_000_000 - createNewGame().coins);
     expect(state.coins).toBe(1_000_000);
     expect(getItem('bugatti-keys').kind).toBe('vehicle');
@@ -74,7 +81,7 @@ describe('alkuruudun salainen burgeri', () => {
     expect(state.inventory['dev-armor']).toBe(0);
     expect(state.equipped.body).toBe('dev-armor');
     expect(state.inventory['bugatti-keys']).toBe(1);
-    expect(gained.items).toEqual(['dev-sword', 'dev-amulet']);
+    expect(gained.items).toEqual(['dev-crown', 'dev-sword', 'dev-amulet']);
   });
 
   it('ladatun pelin elämä kasvaa yhtä paljon kuin maksimielämä, ei yli', () => {

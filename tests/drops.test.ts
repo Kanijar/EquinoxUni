@@ -50,7 +50,8 @@ describe('pudotukset', () => {
   });
 
   it('omistettua varustetta ei pudoteta uudelleen, juomia voi saada aina', () => {
-    const owns = (id: string): boolean => id === 'club' || id === 'potion';
+    const owned = ['club', 'horned-helmet', 'potion'];
+    const owns = (id: string): boolean => owned.includes(id);
     expect(rollDrops(getEnemy('troll').drops ?? [], owns, always)).toEqual(['potion']);
   });
 

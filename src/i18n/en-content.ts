@@ -86,6 +86,16 @@ export const ITEM_TEXTS_EN: Readonly<
   'rune-axe': { name: 'Rune Axe', description: 'Glowing runes. Hits hard and true!' },
   'steel-armor': { name: 'Steel Armor', description: 'Shiny armor. It takes a lot!' },
   'moon-charm': { name: 'Moonstone Charm', description: 'Moon silver protects and guides you.' },
+  // Kypärät (data/helmet-items.ts)
+  'leather-cap': { name: 'Leather Cap', description: 'A soft leather cap. Better than nothing!' },
+  'iron-helmet': { name: 'Iron Helmet', description: 'A round iron helmet with cheek guards.' },
+  'horned-helmet': {
+    name: 'Horned Helmet',
+    description: 'A troll’s horned helmet. Butts and blocks!',
+  },
+  'steel-helmet': { name: 'Steel Helmet', description: 'A shiny steel helmet with a blue plume.' },
+  'dragon-helmet': { name: 'Dragon Helmet', description: 'A red helmet made of dragon horns!' },
+  'frost-helmet': { name: 'Frost Helmet', description: 'Everlasting ice. Cold, but tough!' },
   // Kalastus (data/fishing-items.ts)
   'fishing-rod': { name: 'Fishing Rod', description: 'Fish by the water. You need worms!' },
   worm: { name: 'Worm', description: 'Bait for the rod. Used up when a fish bites.' },
@@ -113,6 +123,7 @@ export const ITEM_TEXTS_EN: Readonly<
   'dev-sword': { name: 'Dev Sword', description: 'The game makers’ sword. The mightiest weapon!' },
   'dev-armor': { name: 'Dev Armor', description: 'The game makers’ armor. Nothing gets through!' },
   'dev-amulet': { name: 'Dev Amulet', description: 'The game makers’ star. The mightiest charm!' },
+  'dev-crown': { name: 'Dev Crown', description: 'The game makers’ crown. The mightiest helmet!' },
   ...IDEA_ITEM_TEXTS_EN,
 };
 

@@ -130,6 +130,10 @@ describe('varusteet sankarin päällä', () => {
   });
 
   it('kuvion piste "." jättää alla olevan pikselin näkyviin', () => {
-    expect(paintShape(['abc', 'def'], { top: 1, rows: ['X.Y'] })).toEqual(['abc', 'XeY']);
+    expect(paintShape(['abc', 'def'], { top: 1, rows: ['Z.Y'] })).toEqual(['abc', 'ZeY']);
+  });
+
+  it('kuvion X pyyhkii alla olevan pikselin läpinäkyväksi (hiukset kypärän alla)', () => {
+    expect(paintShape(['abc', 'def'], { top: 1, rows: ['X.Y'] })).toEqual(['abc', '.eY']);
   });
 });

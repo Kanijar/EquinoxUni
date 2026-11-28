@@ -1,6 +1,6 @@
 // Varusteiden ulkonäkö sankarin päällä (data/gear-looks.ts, data/gear-shapes.ts).
 // Sankarin sprite on 16 × 16 pikseliä, ja varusteet piirretään sen päälle
-// (logic/hero-gear.ts): ensin vartalon varuste, sitten koru ja viimeisenä ase kädessä.
+// (logic/hero-gear.ts): ensin vartalon varuste, sitten koru, kypärä ja viimeisenä ase kädessä.
 
 /** Aseen muoto kädessä. Uusi muoto: lisää tähän ja kuvio WEAPON_SHAPES-listaan (data/gear-shapes.ts). */
 export type WeaponShape =
@@ -23,6 +23,12 @@ export type ArmorShape = 'clothes' | 'vest' | 'plate' | 'scale' | 'cloak' | 'pau
 
 /** Korun muoto kaulassa: pieni riipus tai iso tähti (Dev-amuletti). */
 export type CharmShape = 'pendant' | 'star';
+
+/**
+ * Kypärän muoto päässä: nahkalakki, kupukypärä poskisuojilla, sarvikypärä, töyhtökypärä,
+ * piikkikypärä tai kruunu (Dev-kruunu). Uusi muoto: lisää tähän ja HELMET_SHAPES-listaan.
+ */
+export type HelmetShape = 'cap' | 'helm' | 'horned' | 'plumed' | 'spiked' | 'crown';
 
 /** Ase kädessä: terä (tai nuijan pää), koriste (kahva-suojus, liekki) ja varsi. */
 export interface WeaponLook {
@@ -49,12 +55,21 @@ export interface CharmLook {
   readonly gem: string;
 }
 
-export type GearLook = WeaponLook | ArmorLook | CharmLook;
+/** Kypärä: pääväri ja koriste (otsanauha, sarvet, töyhtö tai jalokivet). Peittää hiukset. */
+export interface HelmetLook {
+  readonly slot: 'head';
+  readonly shape: HelmetShape;
+  readonly main: string;
+  readonly trim: string;
+}
+
+export type GearLook = WeaponLook | ArmorLook | CharmLook | HelmetLook;
 
 /**
  * Kuvio, joka piirretään sankarin päälle. Rivit ovat 16 merkkiä leveitä ja alkavat riviltä
  * top. '.' = sankarin oma pikseli jää näkyviin. Kirjaimet (logic/hero-gear.ts):
- * ase W terä, G koriste, R varsi; vartalo A pääväri, T reunus; koru N ketju, P riipus.
+ * ase W terä, G koriste, R varsi; vartalo A pääväri, T reunus; koru N ketju, P riipus;
+ * kypärä H pääväri, E koriste. X pyyhkii sankarin pikselin pois (hiukset kypärän alla).
  */
 export interface GearShape {
   readonly top: number;

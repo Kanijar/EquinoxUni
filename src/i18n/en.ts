@@ -194,7 +194,7 @@ export const EN: Texts = {
     bag: 'In the bag',
     bagEmpty: 'The backpack is empty.',
     page: (page: number, count: number): string => `Page ${page}/${count}`,
-    slots: { hand: 'Hand', body: 'Body', neck: 'Neck' },
+    slots: { head: 'Helmet', hand: 'Hand', body: 'Body', neck: 'Neck' },
     emptySlot: 'empty',
     count: (count: number): string => `×${count}`,
     hint: 'Tap an item to see what it does.',

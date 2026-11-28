@@ -34,6 +34,10 @@ export const MERCHANT: MerchantDef = {
     'rune-axe',
     'steel-armor',
     'moon-charm',
+    // Kypärät (data/helmet-items.ts).
+    'leather-cap',
+    'iron-helmet',
+    'steel-helmet',
     // Paremmat onget (vaativat tason).
     'carbon-rod',
     'golden-rod',
