@@ -67,6 +67,7 @@ export const SCENES = {
   ideas: 'ideas',
   map: 'map',
   exit: 'exit',
+  leave: 'leave',
 } as const;
 
 /** Yleiset nappien mitat. Kosketusnapit vähintään 40 px korkeita (peukalolla painettava). */

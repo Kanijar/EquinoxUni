@@ -8,6 +8,7 @@ import { ExitScene } from './scenes/exit-scene';
 import { HeroScene } from './scenes/hero-scene';
 import { HouseScene } from './scenes/house-scene';
 import { IdeasScene } from './scenes/ideas-scene';
+import { LeaveScene } from './scenes/leave-scene';
 import { MapScene } from './scenes/map-scene';
 import { MenuScene } from './scenes/menu-scene';
 import { QuestScene } from './scenes/quest-scene';
@@ -58,5 +59,6 @@ new Phaser.Game({
     IdeasScene,
     MapScene,
     ExitScene,
+    LeaveScene,
   ],
 });

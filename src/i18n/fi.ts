@@ -24,6 +24,7 @@ import { FI_STAIRS } from './fi-stairs';
 import { FI_FISHING } from './fi-fishing';
 import { FI_HOUSE } from './fi-house';
 import { FI_IDEAS } from './fi-ideas';
+import { FI_LEAVE } from './fi-leave';
 import { FI_MAP } from './fi-map';
 import type { Language } from './language';
 
@@ -352,6 +353,8 @@ export const FI = {
   ideas: FI_IDEAS,
   /** Minikartta ja iso kartta (i18n/fi-map.ts). */
   map: FI_MAP,
+  /** Kartan POISTU-nappi ja poistumisnäkymä (i18n/fi-leave.ts). */
+  leave: FI_LEAVE,
   /** Loppuboss (data/boss.ts): peikkolaskuri, herääminen ja voitto (i18n/fi-boss.ts). */
   boss: FI_BOSS,
   /** Voittoruutu: loppuboss voitettu tai jokainen vihollinen voitettu. Peli jatkuu. */

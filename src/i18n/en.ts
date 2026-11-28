@@ -10,6 +10,7 @@ import { EN_STAIRS } from './en-stairs';
 import { EN_FISHING } from './en-fishing';
 import { EN_HOUSE } from './en-house';
 import { EN_IDEAS } from './en-ideas';
+import { EN_LEAVE } from './en-leave';
 import { EN_MAP } from './en-map';
 import { LANGUAGE_NAMES, type Texts } from './fi';
 
@@ -279,6 +280,7 @@ export const EN: Texts = {
   house: EN_HOUSE,
   ideas: EN_IDEAS,
   map: EN_MAP,
+  leave: EN_LEAVE,
   boss: {
     progress: (count: number, needed: number): string =>
       `Mountain trolls defeated ${count}/${needed}.`,
