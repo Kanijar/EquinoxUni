@@ -215,6 +215,19 @@ export const SOUNDS = {
       { freq: 1180, ms: 80 },
     ],
   },
+  /**
+   * Kulkevan kauppiaan Kaapon kauppa aukeaa: ovikello kilahtaa "kling-klong".
+   * Oman nauhoitetun äänen saa tilalle lisäämällä rivin file: 'sounds/tiedosto.mp3' (docs/AANET.md).
+   */
+  'shop-bell': {
+    wave: 'triangle',
+    gain: 0.3,
+    ring: true,
+    notes: [
+      { freq: 1568, ms: 140 },
+      { freq: 1175, ms: 420 },
+    ],
+  },
 } as const satisfies Record<string, SoundDef>;
 
 /** Äänen tunniste, esim. playSound('hit'). Kirjoitusvirhe huomataan jo käännöksessä. */

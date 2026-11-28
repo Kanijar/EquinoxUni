@@ -16,6 +16,8 @@ export const MERCHANT: MerchantDef = {
   speed: 28,
   stopMs: 15_000,
   talkRangePx: 30,
+  // Kaupan ovikello kilahtaa, kun kauppa aukeaa (data/sounds.ts).
+  openSound: 'shop-bell',
   stock: [
     'potion',
     'big-potion',

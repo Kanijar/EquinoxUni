@@ -1,3 +1,4 @@
+import type { SoundId } from './sounds';
 import type { MapPoint } from './types-world';
 
 // Kulkevan kauppiaan ja kolikoiden tyypit. Kauppias: data/merchant.ts, säännöt:
@@ -14,6 +15,8 @@ export interface ShopKeeperDef {
   readonly stock: readonly string[];
   /** Kaupassa näkyy "???"-nappi ja teksti "Tulee pian peliin!" (vihje tulevasta). */
   readonly comingSoon?: boolean;
+  /** Ääni, joka kuuluu kaupan auetessa (data/sounds.ts), esim. Kaapon ovikello. */
+  readonly openSound?: SoundId;
 }
 
 /**
