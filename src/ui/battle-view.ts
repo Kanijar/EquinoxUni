@@ -5,12 +5,14 @@ import type { SoundId } from '../data/sounds';
 import type { BattleBackdropDef, SpellDef } from '../data/types';
 import { TEXT } from '../i18n/text';
 import type { Battle, Side } from '../logic/battle';
+import type { WeaponArt } from '../logic/weapon-strike';
 import { playSound } from '../systems/sound-fx';
 import { drawBattleBackdrop } from './battle/backdrop';
 import { BattleParticles, type FlameStream } from './battle/battle-particles';
 import { critImpact, shakeHit, showBanner, showShield, throwItem } from './battle/battle-fx';
 import { showDamageNumber } from './battle/damage-number';
 import { FighterSprite } from './battle/fighter-sprite';
+import { HeroAttacks } from './battle/hero-attacks';
 import { showFireball } from './battle/fireball';
 import { showIceArrow, showLightning } from './battle/spell-fx';
 import { MessageBox } from './battle/message-box';
@@ -30,7 +32,10 @@ export interface BattleViewInfo {
   readonly playerName: string;
   /** Pelaajan kokemuspisteet taistelun alussa. */
   readonly playerXp: number;
+  /** Sankarin kuva. Jos kädessä on ase, tämä on vartalo ilman asetta (logic/weapon-strike.ts). */
   readonly playerSprite: string;
+  /** Kädessä oleva ase omana kuvanaan, tai null = sankari lyö nyrkillä. */
+  readonly playerWeapon: WeaponArt | null;
   readonly enemyName: string;
   readonly enemySprite: string;
   /** Ääni, kun vihollinen kuolee (logic/death-sound.ts), esim. limalla "splurts". */
@@ -76,6 +81,7 @@ export class BattleView {
   private readonly particles: BattleParticles;
   private readonly enemyColors: readonly number[];
   private readonly enemyDeathSound: SoundId;
+  private readonly attacks: HeroAttacks;
   private flames: FlameStream | null = null;
 
   constructor(
@@ -96,6 +102,8 @@ export class BattleView {
     this.message = new MessageBox(scene);
     this.enemyColors = paletteColors(info.enemySprite);
     this.enemyDeathSound = info.enemyDeathSound;
+    const fighters = { hero: this.fighters.player, target: this.fighters.enemy };
+    this.attacks = new HeroAttacks(scene, fighters, this.particles, info.playerWeapon);
   }
 
   /** Taistelun alku: hahmot liukuvat paikalleen. */
@@ -122,48 +130,56 @@ export class BattleView {
     this.panels.player.xpBar?.set(xp, BATTLE_VIEW.xpFillMs);
   }
 
-  /** Hyökkääjä hyppää kohti, ja osuman hetkellä kohde horjahtaa ja numero lentää. */
+  /**
+   * Sankari lyö aseensa omalla iskulla (ui/battle/weapon-strikes.ts), vihollinen hyppää kohti.
+   * Osuman hetkellä kohde horjahtaa ja numero lentää.
+   */
   playHit(hit: HitInfo): void {
-    const attacker = this.fighters[hit.attacker];
+    if (hit.attacker === 'player') {
+      this.attacks.strike(hit.crit, () => this.hitImpact(hit));
+      return;
+    }
+    playSound('swing');
+    this.fighters.enemy.lunge(() => this.hitImpact(hit));
+  }
+
+  private hitImpact(hit: HitInfo): void {
     const targetSide: Side = hit.attacker === 'player' ? 'enemy' : 'player';
     const target = this.fighters[targetSide];
-    playSound('swing');
-    attacker.lunge(() => {
-      const at = target.center;
-      playSound(hit.crit ? 'crit' : hit.attacker === 'player' ? 'hit' : 'hurt');
-      target.hurt(hit.crit ? COLORS.critFlash : hitColor(hit.attacker));
-      this.changeHp(targetSide, -hit.damage);
-      const kind = hit.crit ? 'crit' : hit.defended ? 'blocked' : 'damage';
-      showDamageNumber(this.scene, numberSpot(at), TEXT.battle.damagePopup(hit.damage), kind);
-      this.particles.burst(hit.crit ? 'crit' : hit.defended ? 'block' : 'hit', at.x, at.y);
-      if (hit.crit) {
-        critImpact(this.scene);
-        showCritPopup(this.scene, target.sprite.x, target.sprite.y);
-      } else {
-        shakeHit(this.scene);
-      }
-    });
+    const at = target.center;
+    playSound(hit.crit ? 'crit' : hit.attacker === 'player' ? 'hit' : 'hurt');
+    target.hurt(hit.crit ? COLORS.critFlash : hitColor(hit.attacker));
+    this.changeHp(targetSide, -hit.damage);
+    const kind = hit.crit ? 'crit' : hit.defended ? 'blocked' : 'damage';
+    showDamageNumber(this.scene, numberSpot(at), TEXT.battle.damagePopup(hit.damage), kind);
+    this.particles.burst(hit.crit ? 'crit' : hit.defended ? 'block' : 'hit', at.x, at.y);
+    if (hit.crit) {
+      critImpact(this.scene);
+      showCritPopup(this.scene, target.sprite.x, target.sprite.y);
+    } else {
+      shakeHit(this.scene);
+    }
   }
 
   /**
-   * Loitsu osuu viholliseen: tulipallo lentää kaarena ja sytyttää palamaan, salama iskee
-   * ylhäältä ja jäänuoli lentää suoraan ja jäädyttää.
+   * Loitsu: sankari nostaa aseensa ja loitsu muodostuu sen päähän (ui/battle/hero-attacks.ts).
+   * Sitten tulipallo lentää kaarena ja sytyttää, salama iskee ylhäältä ja jäänuoli jäädyttää.
    */
   playSpell(cast: SpellCast): void {
-    const player = this.fighters.player.center;
     const target = this.fighters.enemy;
-    this.fighters.player.lunge();
-    const path = { from: { x: player.x + 20, y: player.y }, to: target.center };
-    if (cast.effect === 'bolt') {
-      showLightning(this.scene, target.center, () => this.spellImpact(cast, COLORS.boltFlash));
-    } else if (cast.effect === 'freeze') {
-      showIceArrow(this.scene, path, () => this.spellImpact(cast, COLORS.iceFlash));
-    } else {
-      showFireball(this.scene, this.particles, path, () => {
-        this.spellImpact(cast, COLORS.spellFlash);
-        this.setBurning(true);
-      });
-    }
+    this.attacks.cast(cast.effect, (from) => {
+      const path = { from, to: target.center };
+      if (cast.effect === 'bolt') {
+        showLightning(this.scene, target.center, () => this.spellImpact(cast, COLORS.boltFlash));
+      } else if (cast.effect === 'freeze') {
+        showIceArrow(this.scene, path, () => this.spellImpact(cast, COLORS.iceFlash));
+      } else {
+        showFireball(this.scene, this.particles, path, () => {
+          this.spellImpact(cast, COLORS.spellFlash);
+          this.setBurning(true);
+        });
+      }
+    });
   }
 
   /** Loitsun osuma: välähdys, vahinkonumero, kipinät ja tärähdys. */
@@ -209,6 +225,11 @@ export class BattleView {
     target.glow(COLORS.spellFlash, BATTLE_STAGE.hurt.flashMs);
     this.changeHp('enemy', -damage);
     showDamageNumber(this.scene, numberSpot(target.center), TEXT.battle.burnPopup(damage), 'burn');
+  }
+
+  /** Näkyvätkö liekit jo vihollisen yllä (tulipallo on osunut). */
+  get burningShown(): boolean {
+    return this.flames !== null;
   }
 
   /** Liekit vihollisen yllä ja liekki-ikoni nimikyltissä. */

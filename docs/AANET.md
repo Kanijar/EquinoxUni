@@ -50,6 +50,12 @@ Koodiäänen palat:
 Kuolinäänenkin voi vaihtaa omaan nauhoitukseen, esim. oma "auuu" sudelle: lisää
 `die-wolf`-äänelle rivi `file: 'sounds/susi-auuu.mp3'` (ohje alla).
 
+## Aseiden iskut
+
+Taistelussa jokainen ase lyö omalla äänellään (`src/data/strike-sounds.ts`): miekan viilto
+`strike-slash`, nuijan murskaisu `strike-smash`, keihään pisto `strike-thrust`, sauvan taikapallo
+`strike-magic` ja loitsun valmistelu `spell-charge`. Näihinkin voi vaihtaa oman nauhoituksen.
+
 ## Oman äänen nauhoitus
 
 1. Nauhoita ääni puhelimen nauhurilla (esim. "Tervetuloa Kaapon kauppaan!" tai kellon kilahdus).

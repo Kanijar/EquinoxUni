@@ -1,4 +1,5 @@
 import { DEATH_SOUNDS } from './death-sounds';
+import { STRIKE_SOUNDS } from './strike-sounds';
 import type { SoundDef } from './types';
 
 // Pelin ääniefektit. Äänet tehdään koodilla (systems/sound-fx.ts), joten
@@ -231,6 +232,8 @@ export const SOUNDS = {
   },
   // Vihollisten omat kuolinäänet (EnemyDef.deathSound): data/death-sounds.ts.
   ...DEATH_SOUNDS,
+  // Aseiden iskut ja loitsun valmistelu taistelussa: data/strike-sounds.ts.
+  ...STRIKE_SOUNDS,
 } as const satisfies Record<string, SoundDef>;
 
 /** Äänen tunniste, esim. playSound('hit'). Kirjoitusvirhe huomataan jo käännöksessä. */

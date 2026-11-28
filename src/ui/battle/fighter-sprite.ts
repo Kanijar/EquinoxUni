@@ -12,7 +12,8 @@ const SHADOW_DEPTH = 90;
 export class FighterSprite {
   readonly sprite: Phaser.GameObjects.Sprite;
   private readonly shadow: Phaser.GameObjects.Ellipse;
-  private readonly home: { readonly x: number; readonly y: number };
+  /** Paikka näyttämöllä (jalat), johon hahmo palaa iskun jälkeen. */
+  readonly home: { readonly x: number; readonly y: number };
   private idleTween: Phaser.Tweens.Tween | null = null;
   /** 1 = katsoo oikealle (pelaaja), -1 = vasemmalle (vihollinen). */
   private readonly facing: 1 | -1;

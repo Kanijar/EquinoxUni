@@ -10,7 +10,7 @@ import { playerFighter, type GameState, type VictoryReward } from '../logic/game
 import { heroName } from '../logic/hero-name';
 import { reviveAtLastTown } from '../logic/town-visits';
 import { BattleDirector, type FinishedOutcome } from '../systems/battle-director';
-import { heroTexture } from '../systems/hero-texture';
+import { battleHeroArt } from '../systems/hero-texture';
 import { TEXT } from '../i18n/text';
 import { BattleView } from '../ui/battle-view';
 import { coverScreen, revealScreen } from '../ui/screen-wipe';
@@ -45,10 +45,12 @@ export class BattleScene extends Phaser.Scene {
       data.state.inventory,
       enemy,
     );
+    const hero = battleHeroArt(this.textures, data.state);
     const view = new BattleView(this, {
       playerName: heroName(data.state.name, TEXT.names.player),
       playerXp: data.state.xp,
-      playerSprite: heroTexture(this.textures, data.state),
+      playerSprite: hero.body,
+      playerWeapon: hero.weapon,
       enemyName: TEXT.names.enemy(enemy),
       enemySprite: enemy.sprite,
       enemyDeathSound: deathSoundOf(enemy),

@@ -75,3 +75,10 @@ export interface GearShape {
   readonly top: number;
   readonly rows: readonly string[];
 }
+
+/**
+ * Miten sankari lyö kädessä olevalla aseella taistelussa (data/weapon-strikes.ts):
+ * slash = miekan iso viilto, smash = nuijan tai kirveen painava murskaisu,
+ * thrust = keihään pisto ja magic = sauvan päähän muodostuva taikapallo.
+ */
+export type StrikeStyle = 'slash' | 'smash' | 'thrust' | 'magic';
