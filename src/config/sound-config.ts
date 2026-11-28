@@ -9,3 +9,11 @@ export const SOUND_FILES = {
 
 /** Kellon tavoin hiipuva sävel (SoundDef.ring) vaimenee lopussa tähän voimakkuuteen. */
 export const RING_FLOOR_GAIN = 0.001;
+
+/** Kohinaäänten (wave: 'noise') asetukset (systems/sound-synth.ts). */
+export const NOISE = {
+  /** Kohinapuskurin pituus sekunteina. Puskuria toistetaan silmukassa. */
+  bufferS: 1,
+  /** Suodattimen resonanssi: vähän korkeampi arvo kuulostaa märältä ja läiskivältä. */
+  filterQ: 3,
+} as const;

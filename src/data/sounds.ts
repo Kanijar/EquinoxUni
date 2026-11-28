@@ -1,3 +1,4 @@
+import { DEATH_SOUNDS } from './death-sounds';
 import type { SoundDef } from './types';
 
 // Pelin ääniefektit. Äänet tehdään koodilla (systems/sound-fx.ts), joten
@@ -119,7 +120,7 @@ export const SOUNDS = {
       { freq: 1319, ms: 160 },
     ],
   },
-  /** Vihollinen kaatuu ja hajoaa pölyksi. */
+  /** Vihollinen kaatuu ja hajoaa pölyksi (jos sillä ei ole omaa kuolinääntä). */
   'enemy-down': {
     wave: 'square',
     gain: 0.2,
@@ -228,6 +229,8 @@ export const SOUNDS = {
       { freq: 1175, ms: 420 },
     ],
   },
+  // Vihollisten omat kuolinäänet (EnemyDef.deathSound): data/death-sounds.ts.
+  ...DEATH_SOUNDS,
 } as const satisfies Record<string, SoundDef>;
 
 /** Äänen tunniste, esim. playSound('hit'). Kirjoitusvirhe huomataan jo käännöksessä. */
