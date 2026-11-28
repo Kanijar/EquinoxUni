@@ -5,6 +5,7 @@ import type { TerrainId } from '../data/types';
 import { createBattle, enemyFighter } from '../logic/battle';
 import { backdropForBattle } from '../logic/battle-look';
 import { bossName } from '../logic/boss';
+import { deathSoundOf } from '../logic/death-sound';
 import { playerFighter, type GameState, type VictoryReward } from '../logic/game-state';
 import { heroName } from '../logic/hero-name';
 import { reviveAtLastTown } from '../logic/town-visits';
@@ -50,6 +51,7 @@ export class BattleScene extends Phaser.Scene {
       playerSprite: heroTexture(this.textures, data.state),
       enemyName: TEXT.names.enemy(enemy),
       enemySprite: enemy.sprite,
+      enemyDeathSound: deathSoundOf(enemy),
       backdrop: backdropForBattle(data.terrain, enemy),
     });
     const setup = { state: data.state, battle, enemy, mapEnemyIndex: data.mapEnemyIndex, view };

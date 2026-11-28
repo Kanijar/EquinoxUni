@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import { BATTLE_CAMERA, BATTLE_STAGE, DAMAGE_NUMBERS } from '../config/battle-config';
 import { BATTLE_VIEW, COLORS } from '../config/game-config';
+import type { SoundId } from '../data/sounds';
 import type { BattleBackdropDef, SpellDef } from '../data/types';
 import { TEXT } from '../i18n/text';
 import type { Battle, Side } from '../logic/battle';
@@ -32,6 +33,8 @@ export interface BattleViewInfo {
   readonly playerSprite: string;
   readonly enemyName: string;
   readonly enemySprite: string;
+  /** Ääni, kun vihollinen kuolee (logic/death-sound.ts), esim. limalla "splurts". */
+  readonly enemyDeathSound: SoundId;
   readonly backdrop: BattleBackdropDef;
 }
 
@@ -72,6 +75,7 @@ export class BattleView {
   private readonly message: MessageBox;
   private readonly particles: BattleParticles;
   private readonly enemyColors: readonly number[];
+  private readonly enemyDeathSound: SoundId;
   private flames: FlameStream | null = null;
 
   constructor(
@@ -91,6 +95,7 @@ export class BattleView {
     this.panels.player.xpBar?.set(info.playerXp);
     this.message = new MessageBox(scene);
     this.enemyColors = paletteColors(info.enemySprite);
+    this.enemyDeathSound = info.enemyDeathSound;
   }
 
   /** Taistelun alku: hahmot liukuvat paikalleen. */
@@ -282,7 +287,7 @@ export class BattleView {
     this.particles.burst('dust', player.sprite.x, player.sprite.y);
   }
 
-  /** Voitettu vihollinen hajoaa omanvärisekseen pölyksi, kaatunut sankari kaatuu kyljelleen. */
+  /** Voitettu vihollinen kuolee omalla äänellään ja hajoaa omanvärisekseen pölyksi, kaatunut sankari kaatuu kyljelleen. */
   playDefeat(side: Side): void {
     this.setBurning(false);
     if (side === 'player') {
@@ -291,7 +296,7 @@ export class BattleView {
     }
     const enemy = this.fighters.enemy;
     enemy.vanish(() => {
-      playSound('enemy-down');
+      playSound(this.enemyDeathSound);
       this.particles.burst('defeat', enemy.center.x, enemy.center.y, this.enemyColors);
     });
   }
