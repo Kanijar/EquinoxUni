@@ -1,3 +1,4 @@
+import type { SoundId } from './sounds';
 import type { BattleBackdropId } from './types-battle-look';
 import type { SpellId } from './types-magic';
 import type { MapPoint, TerrainId } from './types-world';
@@ -110,6 +111,11 @@ export interface EnemyDef {
   readonly moves?: EnemyMovesDef;
   /** Oma taistelutausta (valinnainen). Puuttuu = tausta maaston mukaan. */
   readonly backdrop?: BattleBackdropId;
+  /**
+   * Ääni, kun vihollinen kuolee taistelussa (data/death-sounds.ts). Puuttuu = yleinen
+   * 'enemy-down'. Testi vaatii jokaiselle viholliselle oman sopivan äänen.
+   */
+  readonly deathSound?: SoundId;
 }
 
 /**
@@ -418,13 +424,29 @@ export type {
 } from './types-magic';
 
 /** Aaltomuoto koodilla tehdylle äänelle (pixelart-pelin "piippaukset"). */
-export type SoundWave = 'square' | 'triangle' | 'sawtooth' | 'sine';
+/**
+ * Aaltomuoto. 'noise' on kohinaa (suhinaa, läiskettä, rytinää): silloin freq ja slideTo
+ * kertovat, kuinka kirkasta kohina on (suodattimen raja Hz), ei säveltä.
+ */
+export type SoundWave = 'square' | 'triangle' | 'sawtooth' | 'sine' | 'noise';
 
 /** Yksi sävel: taajuus (Hz), kesto ja valinnainen liuku toiseen taajuuteen. */
 export interface SoundNote {
   readonly freq: number;
   readonly ms: number;
   readonly slideTo?: number;
+  /** Oma aaltomuoto tälle sävelelle (valinnainen). Puuttuu = koko äänen wave. */
+  readonly wave?: SoundWave;
+  /** Oma voimakkuus 0..1 tälle sävelelle (valinnainen). Puuttuu = koko äänen gain. */
+  readonly gain?: number;
+  /** Värinä (valinnainen): sävel huojuu hz kertaa sekunnissa depth hertsiä ylös ja alas. */
+  readonly wobble?: SoundWobble;
+}
+
+/** Sävelen värinä, esim. suden "auuu" tai haamun huojuva "uuu". */
+export interface SoundWobble {
+  readonly hz: number;
+  readonly depth: number;
 }
 
 /** Koodilla tehty ääniefekti: sävelet soitetaan peräkkäin. */

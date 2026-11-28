@@ -6,6 +6,50 @@ oman nauhoitetun äänen.
 
 Esimerkki: kun kulkevan kauppiaan Kaapon kauppa aukeaa, soi ovikello `shop-bell`.
 
+## Vihollisten kuolinäänet
+
+Jokainen vihollinen kuolee taistelussa omalla äänellään. Äänet ovat tiedostossa
+`src/data/death-sounds.ts`, ja viholliselle ääni valitaan kentällä `deathSound`
+(`src/data/enemies.ts` ja `src/data/isle-enemies.ts`).
+
+| Vihollinen         | Ääni              | Miltä kuulostaa                       |
+| ------------------ | ----------------- | ------------------------------------- |
+| Lima               | `die-slime`       | märkä "splurts"                       |
+| Metsähiisi         | `die-hiisi`       | kimeä, vapiseva "iiik!"               |
+| Harmaasusi         | `die-wolf`        | pitkä ulvahdus "auuuu"                |
+| Tunturipeikko      | `die-troll`       | syvä voihkaisu ja tömähdys            |
+| Ryöstäjä           | `die-robber`      | "aargh!" ja kaatuminen                |
+| Peikkokuningas     | `die-troll-king`  | valtava karjaisu ja romahdus          |
+| Rantakrapu         | `die-crab`        | kuori rasahtaa, sakset napsuvat       |
+| Liejuhirviö        | `die-mud`         | mutainen molskahdus ja kuplat         |
+| Virvatuli          | `die-wisp`        | liekki sammuu "pffsss"                |
+| Kalliojätti        | `die-giant`       | kivet rytisevät                       |
+| Tulilisko          | `die-lizard`      | sähinä ja tsihinä                     |
+| Lohikäärme         | `die-dragon`      | mahtava karjaisu ja raskas kaatuminen |
+| Hai                | `die-shark`       | haukkaus ja loiskahdus                |
+| Jättimustekala     | `die-octopus`     | märkä "blorp"                         |
+| Merirosvo          | `die-pirate`      | pärisevä "arrrgh!"                    |
+| Viidakkokäärme     | `die-snake`       | pitkä sihahdus "sssss"                |
+| Luurankosoturi     | `die-skeleton`    | luut kolisevat kasaan                 |
+| Sumuhaamu          | `die-ghost`       | huojuva "uuuuu"                       |
+| Jäägolemi          | `die-ice-golem`   | jää särkyy helisten                   |
+| Kristallihämähäkki | `die-spider`      | kirkaisu ja kristallien kilinä        |
+| Ukkoslintu         | `die-thunderbird` | kirkuna ja ukkosen jylinä             |
+| Merikäärme         | `die-sea-serpent` | sihisevä karjaisu ja iso loiskahdus   |
+
+Uusi vihollinen tarvitsee oman kuolinäänen: lisää ääni `death-sounds.ts`:ään ja vihollisen
+kohdalle `deathSound: 'die-uusi'`. Testi `tests/death-sounds.test.ts` muistuttaa, jos se unohtuu.
+
+Koodiäänen palat:
+
+- `wave: 'noise'` on kohinaa: läiske, suhina, sihinä tai rytinä. Silloin `freq` kertoo,
+  kuinka kirkkaalta kohina kuulostaa (iso luku = sihisevä, pieni = jyrisevä).
+- `wobble: { hz: 6, depth: 18 }` saa sävelen huojumaan, kuten suden ulvonnassa.
+- Sävelellä voi olla oma `wave` ja `gain`, jos se kuulostaa eri tavalla kuin muu ääni.
+
+Kuolinäänenkin voi vaihtaa omaan nauhoitukseen, esim. oma "auuu" sudelle: lisää
+`die-wolf`-äänelle rivi `file: 'sounds/susi-auuu.mp3'` (ohje alla).
+
 ## Oman äänen nauhoitus
 
 1. Nauhoita ääni puhelimen nauhurilla (esim. "Tervetuloa Kaapon kauppaan!" tai kellon kilahdus).
