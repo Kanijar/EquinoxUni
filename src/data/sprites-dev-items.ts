@@ -16,6 +16,36 @@ const NEON = {
 
 export const DEV_ITEM_SPRITES: readonly SpriteDef[] = [
   {
+    // Kultainen kruunu: pinkit ja syaanit neonjalokivet kärjissä ja otsanauhassa.
+    id: 'dev-crown',
+    palette: {
+      w: NEON.white,
+      c: NEON.cyan,
+      m: NEON.pink,
+      g: NEON.gold,
+      o: NEON.darkGold,
+      k: NEON.outline,
+    },
+    rows: [
+      '................',
+      '..c....m....c...',
+      '.kmk..kck..kmk..',
+      '.kgk..kgk..kgk..',
+      '.kggk.kgk.kggk..',
+      '.kgggkgggkgggk..',
+      '.kgwgggggggwgk..',
+      '.kgggggggggggk..',
+      '.koooooooooook..',
+      '.kogmgocogmgok..',
+      '.kogmgocogmgok..',
+      '.koooooooooook..',
+      '.kkkkkkkkkkkkk..',
+      '................',
+      '................',
+      '................',
+    ],
+  },
+  {
     // Vino neonmiekka: valkoinen ydin, syaani reuna, pinkki hehku ja kipinät.
     id: 'dev-sword',
     palette: {

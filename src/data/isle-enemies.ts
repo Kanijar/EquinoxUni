@@ -82,6 +82,7 @@ export const ISLE_ENEMIES: readonly EnemyDef[] = [
     xp: 1800,
     drops: [
       { item: 'frost-axe', chance: 0.3 },
+      { item: 'frost-helmet', chance: 0.25 },
       { item: 'big-potion', chance: 0.6 },
     ],
     respawnMs: 120_000,

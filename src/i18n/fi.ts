@@ -230,7 +230,10 @@ export const FI = {
     bagEmpty: 'Reppu on tyhjä.',
     /** Repun sivunumero, esim. Sivu 2/3. */
     page: (page: number, count: number): string => `Sivu ${page}/${count}`,
-    slots: { hand: 'Käsi', body: 'Vartalo', neck: 'Koru' } satisfies Record<GearSlot, string>,
+    slots: { head: 'Kypärä', hand: 'Käsi', body: 'Vartalo', neck: 'Koru' } satisfies Record<
+      GearSlot,
+      string
+    >,
     emptySlot: 'tyhjä',
     count: (count: number): string => `×${count}`,
     hint: 'Napauta esinettä nähdäksesi, mitä se tekee.',

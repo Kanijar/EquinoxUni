@@ -222,17 +222,17 @@ export const VICTORY_VIEW = {
 /** Reppunäkymän asetukset: varusteet vasemmalla, repun esineet sivuittain oikealla, tiedot alhaalla. */
 export const BACKPACK_VIEW = {
   titleY: 18,
-  headingY: 58,
+  headingY: 49,
   margin: 6,
   doneButtonWidth: 120,
   /** Esineruutu (kosketettava) ja kuvan skaalaus 16 px → 32 px. */
   tileSize: 40,
   iconScale: 2,
-  /** Varustepaikat: rivit vasemmalla. */
+  /** Varustepaikat: neljä riviä vasemmalla (kypärä, käsi, vartalo, koru). */
   slotX: 32,
   slotTextX: 58,
-  slotFirstY: 88,
-  slotGap: 46,
+  slotFirstY: 78,
+  slotGap: 42,
   slotRowWidth: 202,
   /** Repun esineet ruudukkona oikealla: yhdellä sivulla 5 × 2 = 10 esinettä. */
   bagX: 244,
@@ -254,11 +254,11 @@ export const BACKPACK_VIEW = {
   heroScale: 3,
   /** Valitun esineen tiedot ja toimintonappi alareunassa. */
   infoX: 12,
-  infoNameY: 222,
-  infoTextY: 240,
-  infoBonusY: 256,
+  infoNameY: 232,
+  infoTextY: 247,
+  infoBonusY: 260,
   actionButtonWidth: 150,
-  actionButtonY: 240,
+  actionButtonY: 247,
 } as const;
 
 /** Kykypistenäkymän asetukset. Viisi riviä, VALMIS-nappi oikeassa yläkulmassa. */

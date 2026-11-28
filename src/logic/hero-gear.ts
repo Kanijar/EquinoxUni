@@ -1,18 +1,21 @@
 import { SPRITES } from '../data';
 import { GEAR_LOOK_FALLBACK, GEAR_LOOKS } from '../data/gear-looks';
-import { ARMOR_SHAPES, CHARM_SHAPES, WEAPON_SHAPES } from '../data/gear-shapes';
+import { ARMOR_SHAPES, CHARM_SHAPES, HELMET_SHAPES, WEAPON_SHAPES } from '../data/gear-shapes';
 import type { GearItemDef, GearSlot, SpriteDef } from '../data/types';
 import type { GearLook, GearShape } from '../data/types-gear-look';
 import { findGear, type Equipped } from './equipment';
 
-// Käytössä olevat varusteet näkyvät sankarin päällä: ase kädessä, haarniska tai viitta
-// vartalolla ja koru kaulassa. Varusteet piirretään sankarin spriten (logic/hero-look.ts)
+// Käytössä olevat varusteet näkyvät sankarin päällä: kypärä päässä, ase kädessä, haarniska
+// tai viitta vartalolla ja koru kaulassa. Varusteet piirretään sankarin spriten (logic/hero-look.ts)
 // päälle kuvioina (data/gear-shapes.ts) varusteen väreillä (data/gear-looks.ts).
 // Sama ulkonäkö ja samat varusteet = sama tunniste, joten tekstuuri piirretään vain kerran
 // (systems/hero-texture.ts).
 
-/** Piirtojärjestys: vartalo alimmaisena, sitten koru ja ase päällimmäisenä. */
-const DRAW_ORDER: readonly GearSlot[] = ['body', 'neck', 'hand'];
+/** Piirtojärjestys: vartalo alimmaisena, sitten koru, kypärä ja ase päällimmäisenä. */
+const DRAW_ORDER: readonly GearSlot[] = ['body', 'neck', 'head', 'hand'];
+
+/** Kuvion kirjain, joka pyyhkii sankarin pikselin läpinäkyväksi (data/types-gear-look.ts). */
+const ERASE = 'X';
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
@@ -56,6 +59,8 @@ export function guessLook(gear: GearItemDef): GearLook {
       return { slot: 'body', shape: GEAR_LOOK_FALLBACK.armorShape, main: first, trim: second };
     case 'neck':
       return { slot: 'neck', shape: 'pendant', chain: second, gem: first };
+    case 'head':
+      return { slot: 'head', shape: GEAR_LOOK_FALLBACK.helmetShape, main: first, trim: second };
   }
 }
 
@@ -77,17 +82,27 @@ function gearLayer(look: GearLook): { shape: GearShape; colors: Record<string, s
       return { shape: ARMOR_SHAPES[look.shape], colors: { A: look.main, T: look.trim } };
     case 'neck':
       return { shape: CHARM_SHAPES[look.shape], colors: { N: look.chain, P: look.gem } };
+    case 'head':
+      return { shape: HELMET_SHAPES[look.shape], colors: { H: look.main, E: look.trim } };
   }
 }
 
-/** Piirtää kuvion rivien päälle: '.' jättää alla olevan pikselin näkyviin. */
+/** Kuvion merkki pikselin päälle: '.' jättää alla olevan näkyviin, X pyyhkii sen pois. */
+function paintPixel(under: string, over: string | undefined): string {
+  if (!over || over === '.') {
+    return under;
+  }
+  return over === ERASE ? '.' : over;
+}
+
+/** Piirtää kuvion rivien päälle: '.' jättää alla olevan pikselin näkyviin, X pyyhkii sen. */
 export function paintShape(rows: readonly string[], shape: GearShape): string[] {
   return rows.map((row, y) => {
     const over = shape.rows[y - shape.top];
     if (over === undefined) {
       return row;
     }
-    return [...row].map((char, x) => (over[x] && over[x] !== '.' ? over[x] : char)).join('');
+    return [...row].map((char, x) => paintPixel(char, over[x])).join('');
   });
 }
 

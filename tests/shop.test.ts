@@ -166,6 +166,6 @@ describe('kaupan sisältö', () => {
     const kinds = new Set(shopStock().map((item) => item.kind));
     expect([...kinds].sort()).toEqual(['bait', 'gear', 'heal', 'power', 'tool']);
     const slots = new Set(shopStock().flatMap((item) => (item.kind === 'gear' ? [item.slot] : [])));
-    expect([...slots].sort()).toEqual(['body', 'hand', 'neck']);
+    expect([...slots].sort()).toEqual(['body', 'hand', 'head', 'neck']);
   });
 });

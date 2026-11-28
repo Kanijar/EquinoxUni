@@ -161,8 +161,8 @@ scenes  →  systems / ui  →  entities  →  logic
   Excalibur on jo saatu salaisesta burgerista (vanha tallennus), kivi on tyhjä. Säännöt `logic/cave.ts`.
   Excalibur (`data/cave-items.ts`) on paras ase, jonka voi löytää pelistä. Vain dev-varusteet ovat
   parempia.
-- **Dev-varusteet:** pelin voimakkaimmat varusteet (`data/dev-items.ts`): Dev-miekka, Dev-haarniska
-  ja Dev-amuletti. Jokainen arvo on suurempi kuin millään muulla saman paikan varusteella. Niitä saa
+- **Dev-varusteet:** pelin voimakkaimmat varusteet (`data/dev-items.ts`): Dev-kruunu, Dev-miekka,
+  Dev-haarniska ja Dev-amuletti. Jokainen arvo on suurempi kuin millään muulla saman paikan varusteella. Niitä saa
   vain alkuruudun salaisesta burgerista: `logic/burger-secret.ts` antaa jokaiseen paikkaan
   pisteiltään parhaan varusteen, ja dev-varusteet ovat parhaat. Niillä ei ole hintaa (ei voi
   myydä) eikä tasovaatimusta, eikä niitä saa lisätä kauppoihin, pudotuksiin, kalastukseen tai
@@ -261,7 +261,14 @@ scenes  →  systems / ui  →  entities  →  logic
   jolloin muuta koodia ei tarvitse muuttaa.
 - **Reppu ja varusteet:** kartan REPPU-napista (oikea alakulma, aina näkyvissä) avautuu
   `BackpackScene` kartan päälle; kartta nukkuu (`scene.sleep`) ja herää samaan kohtaan.
-  Varustepaikat: käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.
+  Varustepaikat: kypärä, käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.
+  Kypärät ovat `data/helmet-items.ts`:ssä (paikka `head`): Kaapo myy Nahkalakin, Rautakypärän ja
+  Teräskypärän, tunturipeikko pudottaa Sarvikypärän, lohikäärme Lohikäärmekypärän ja jäägolemi
+  Jääkypärän. Kypärä piirretään sankarin päähän hiusten päälle (`HELMET_SHAPES`,
+  `data/gear-shapes.ts`); kuvion X pyyhkii hiusten latvat ja lippiksen lipan pois, ettei
+  hiustyyli pistä kypärän läpi. Vanhassa tallennuksessa kypäräpaikka on tyhjä, joten
+  `SAVE_VERSION`ia ei tarvinnut nostaa. Kypärällä on enintään kolme lisäystä, jotta lisäysten
+  rivi mahtuu repun alareunaan toimintonapin viereen.
   Varuste on esine, jolla on `kind: 'gear'`, `slot` ja `bonus` (esim. `{ attack: 6 }`).
   Käytössä olevat varusteet ovat `GameState.equipped`issä, eivät repussa (`inventory`).
   Lisäykset lasketaan arvoihin vain `logic/equipment.ts`:n `applyGear()`issa, ja

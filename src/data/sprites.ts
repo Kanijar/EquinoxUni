@@ -4,6 +4,7 @@ import { CAVE_SPRITES } from './sprites-cave';
 import { CHARACTER_SPRITES } from './sprites-characters';
 import { DEV_ITEM_SPRITES } from './sprites-dev-items';
 import { FISHING_SPRITES } from './sprites-fishing';
+import { HELMET_SPRITES } from './sprites-helmets';
 import { HOUSE_SPRITES } from './sprites-house';
 import { IDEA_SPRITES } from './sprites-ideas';
 import { ITEM_SPRITES } from './sprites-items';
@@ -33,6 +34,7 @@ export const SPRITES: readonly SpriteDef[] = [
   ...ITEM_SPRITES,
   ...QUEST_ITEM_SPRITES,
   ...MERCHANT_SPRITES,
+  ...HELMET_SPRITES,
   ...FISHING_SPRITES,
   ...TILE_SPRITES,
   ...UI_SPRITES,
