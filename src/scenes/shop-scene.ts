@@ -91,6 +91,9 @@ export class ShopScene extends Phaser.Scene {
     this.comingSoon = this.keeper.comingSoon ? new ComingSoonButton(this) : null;
     this.info = new ItemInfo(this, () => this.act());
     this.refresh();
+    if (this.keeper.openSound) {
+      playSound(this.keeper.openSound);
+    }
   }
 
   private addDoneButton(): void {

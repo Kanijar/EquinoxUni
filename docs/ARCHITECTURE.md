@@ -442,6 +442,9 @@ scenes  →  systems / ui  →  entities  →  logic
 - **Äänet:** ääniefektit tehdään koodilla Web Audiolla (`data/sounds.ts` + `systems/sound-fx.ts`),
   joten tiedostoja ei tarvita. Ne kulkevat Phaserin äänijärjestelmän läpi, jolloin asetusten
   voimakkuus koskee niitä. Nappien painallus, osumat, voitto, tason nousu ja tallennus soivat.
+  Kauppiaalla voi olla kaupan avausääni (`openSound`, Kaapolla ovikello `shop-bell`). Äänelle voi
+  antaa oman nauhoitetun tiedoston (`file`, tiedosto `public/sounds/`-kansioon): BootScene lataa
+  sen (`logic/sound-files.ts`) ja `playSound` soittaa sen koodiäänen tilalla. Ohje: `docs/AANET.md`.
 
 ## 5. Tekoälykehityksen säännöt (valvotaan automaattisesti)
 

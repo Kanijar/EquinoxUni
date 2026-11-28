@@ -433,6 +433,13 @@ export interface SoundDef {
   /** Äänen voimakkuus 0..1 ennen pelaajan äänenvoimakkuusasetusta. */
   readonly gain: number;
   readonly notes: readonly SoundNote[];
+  /** Sävel soi kuin kello: alkaa kovana ja hiipuu loppuaan kohti. */
+  readonly ring?: boolean;
+  /**
+   * Oma nauhoitettu äänitiedosto public/-kansiossa, esim. 'sounds/kaupan-kello.mp3'. Kun tiedosto
+   * latautuu, se soi koodilla tehdyn äänen tilalla (ohje: docs/AANET.md).
+   */
+  readonly file?: string;
 }
 
 // --- Taistelun ulkoasu (data/types-battle-look.ts) ---
