@@ -25,11 +25,13 @@ export const MINIMAP_TERRAIN_COLORS: Readonly<Record<TerrainId, number>> = {
 };
 
 /** Merkit minikartalla: mitä ne ovat (ui/minimap-markers.ts piirtää, logic/minimap.ts valitsee). */
-export type MinimapMarkerKind = 'town' | 'ossi' | 'cave' | 'merchant' | 'boss' | 'hero';
+export type MinimapMarkerKind = 'town' | 'market' | 'ossi' | 'cave' | 'merchant' | 'boss' | 'hero';
 
 /** Merkkien värit. Merkin ympärillä on aina musta reunus, jotta se erottuu maastosta. */
 export const MINIMAP_MARKER_COLORS: Readonly<Record<MinimapMarkerKind, number>> = {
   town: 0xffffff,
+  // Markkinatori (data/market.ts): kirkkaan oranssi kuin kojujen katokset.
+  market: 0xff8a1a,
   ossi: 0x40e0ff,
   cave: 0x8a5a2b,
   merchant: 0xffd23f,
@@ -40,6 +42,7 @@ export const MINIMAP_MARKER_COLORS: Readonly<Record<MinimapMarkerKind, number>> 
 /** Merkkien järjestys selitteessä ja piirrossa: viimeinen piirretään päällimmäiseksi. */
 export const MINIMAP_MARKER_ORDER: readonly MinimapMarkerKind[] = [
   'town',
+  'market',
   'ossi',
   'cave',
   'merchant',

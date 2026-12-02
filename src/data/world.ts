@@ -12,6 +12,7 @@ import {
 import { HOUSE } from './house';
 import { ISLES } from './isles';
 import { MAP_ENEMIES } from './map-enemies';
+import { MARKET } from './market';
 import { ROADS, START_TOWN, TOWNS } from './towns';
 import type { RockRule, TerrainDef, WorldDef } from './types';
 
@@ -64,5 +65,5 @@ export const WORLD: WorldDef = {
   roads: ROADS,
   startTown: START_TOWN,
   rocks: ROCKS,
-  keepClear: [...MAP_ENEMIES, FINAL_BOSS, CAVE, HOUSE],
+  keepClear: [...MAP_ENEMIES, FINAL_BOSS, CAVE, HOUSE, MARKET],
 };

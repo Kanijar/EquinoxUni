@@ -230,6 +230,19 @@ export const SOUNDS = {
       { freq: 1175, ms: 420 },
     ],
   },
+  // Markkinapäivä alkaa (data/market.ts): iloinen torvifanfaari "tä-tä-tää, tä-tää!".
+  'market-fanfare': {
+    wave: 'square',
+    gain: 0.2,
+    notes: [
+      { freq: 392, ms: 90 },
+      { freq: 523, ms: 90 },
+      { freq: 659, ms: 90 },
+      { freq: 784, ms: 200 },
+      { freq: 659, ms: 90 },
+      { freq: 784, ms: 320 },
+    ],
+  },
   // Vihollisten omat kuolinäänet (EnemyDef.deathSound): data/death-sounds.ts.
   ...DEATH_SOUNDS,
   // Aseiden iskut ja loitsun valmistelu taistelussa: data/strike-sounds.ts.

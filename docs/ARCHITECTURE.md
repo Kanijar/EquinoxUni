@@ -374,6 +374,25 @@ scenes  →  systems / ui  →  entities  →  logic
   Taistelun JUOMA-nappi juo pienimmän juoman, joka riittää (`logic/heal-choice.ts`).
   Vanhassa tallennuksessa kolikoita ja ostettuja pisteitä on 0 ja kauppias on kierroksensa
   alussa, joten `SAVE_VERSION`ia ei tarvinnut nostaa. Säännöt `logic/shop.ts`.
+- **Markkinapäivät:** Markkinatorilla (`data/market.ts`, pellolla Kotirannan koillispuolella
+  sankarin talon takana) kaikki pelin hahmot paitsi Ossi Ketola (hän on jumissa kraatterissa)
+  myyvät kojuissaan uusia tavaroita: Jussi Ketola, kauppias Kaapo, venekauppias Veikko, Noita
+  Nokkonen sekä saarten Kalle Kompassi, Veera Varjo, Pekka Pakkanen ja Matti Myrsky. Jokainen myy
+  kolmea omaa tavaraa (`data/market-items.ts`): herkun tai juoman, aseen ja varusteen. Saarten
+  hahmojen tavarat vaativat saaren tason (`minLevel`), ja mikään ei ylitä dev-varusteita eikä
+  mikään ase Excaliburia (`tests/market.test.ts`). Markkinat ovat auki viisi minuuttia ja kiinni
+  kolme minuuttia vuorotellen karttapeliaikaa (`MARKET.openMs`/`closedMs`). Kello on
+  `GameState.marketMs` (puuttuva = 0 eli markkinapäivän alku, joten `SAVE_VERSION`ia ei tarvinnut
+  nostaa), säännöt `logic/market.ts`. Kartalla (`systems/market-square.ts`) on kahdeksan kojua
+  kahdessa rivissä; markkinapäivänä myyjä seisoo tiskin takana, kiinni ollessa luukut ovat alhaalla
+  (kojujen kuvat tehdään datasta kojun katoksen värillä, `data/sprites-market.ts`). Torin nimen alla
+  lukee "Auki vielä 4:12" tai "Kiinni, avautuu 2:30". Markkinapäivän alkaessa soi fanfaari
+  (`market-fanfare`) ja kartalle tulee ilmoitus. Torilla oikean alakulman pinoon tulee
+  MARKKINAT-nappi, josta aukeaa `MarketScene` (kahdeksan kojukorttia), ja kojua napauttamalla
+  (kortista tai kartalta) aukeaa sen kauppa: sama `ShopScene` kuin Kaapolla (`keeper` = koju).
+  Kojun otsikko on myyjän nimi, ja jokaisella on oma tervehdys (`TEXT.market.stallGreet`).
+  Hahmojen omat kaupat ja tehtävät toimivat yhä tavallisilla paikoillaan. Luola, talo ja tori
+  kootaan kartalle yhdessä (`systems/landmarks.ts`). Tori näkyy minikartalla oranssina.
 - **Kalastus:** kauppias Kaapo myy onkia (`kind: 'tool'`, yksi kutakin) ja syöttejä
   (`kind: 'bait'`, erissä: `ItemDef.buyCount`, hinta on yhden kappaleen hinta). Paremmat onget ja
   syötit myydään vasta tietyltä tasolta (`ItemDef.minLevel`, kauppa näyttää "Myydään vasta

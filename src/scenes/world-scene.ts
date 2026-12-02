@@ -20,11 +20,10 @@ import { terrainAt } from '../logic/world-grid';
 import { AmbushWatch } from '../systems/ambush-watch';
 import type { BoatColliders } from '../systems/boat-control';
 import { BoatDock } from '../systems/boat-dock';
-import { CaveEntrance } from '../systems/cave-entrance';
 import { heroTexture } from '../systems/hero-texture';
-import { HouseDoor } from '../systems/house-door';
 import { Controls } from '../systems/controls';
 import { FishingControl } from '../systems/fishing-control';
+import { Landmarks } from '../systems/landmarks';
 import { MapEncounters } from '../systems/map-encounters';
 import { MerchantWalker } from '../systems/merchant-walker';
 import { NpcMarkers } from '../systems/npc-markers';
@@ -71,7 +70,9 @@ import type { VictorySceneData } from './victory-scene';
 // Venesatamassa myydään venettä, jolla purjehditaan pienille saarille (systems/boat-dock.ts,
 // systems/boat-control.ts). Merellä ei taistella. Peikkokuninkaan voiton jälkeen tuntureilla
 // aukeaa luola (systems/cave-entrance.ts), jossa on Excalibur ja Noidan kauppa. Kotirannan
-// laidalla on sankarin oma talo ja koko pelin 10 parhaan lista (systems/house-door.ts).
+// laidalla on sankarin oma talo ja koko pelin 10 parhaan lista (systems/house-door.ts), ja sen
+// takana Markkinatori, jossa markkinapäivinä kaikki hahmot paitsi Ossi myyvät uusia tavaroita
+// (systems/market-square.ts, kaikki kolme: systems/landmarks.ts).
 // Vasemmassa yläkulmassa on minikartta (ui/minimap.ts): napautus avaa ison kartan.
 // Minikartan alla POISTU-nappi avaa varmistuksen, joka tallentaa ja palaa alkuruutuun.
 // Tämä scene vain kokoaa osat.
@@ -109,8 +110,7 @@ export class WorldScene extends Phaser.Scene {
   private vehicle!: VehicleControl;
   private merchant!: MerchantWalker;
   private dock!: BoatDock;
-  private cave!: CaveEntrance;
-  private house!: HouseDoor;
+  private landmarks!: Landmarks;
   private fishing!: FishingControl;
   private toast!: Toast;
   private bossPointer: BossPointer | null = null;
@@ -196,8 +196,7 @@ export class WorldScene extends Phaser.Scene {
     const driveShown = this.vehicle.buttonShown;
     this.merchant.update(position, delta, driveShown);
     this.dock.update(this.towns.town?.id, driveShown);
-    this.cave.update(worldToTile(position));
-    this.house.update(worldToTile(position));
+    this.landmarks.update(worldToTile(position), delta);
     this.fishing.update(position, moving, delta, {
       driveShown,
       shopShown: this.merchant.shopShown || this.dock.shopShown,
@@ -236,13 +235,13 @@ export class WorldScene extends Phaser.Scene {
     return moving;
   }
 
-  /** Peikkokuninkaan luolan suu ja sankarin talo: kumpikin avautuu kartan päälle. */
+  /** Luolan suu, sankarin talo ja Markkinatori: jokainen avautuu kartan päälle. */
   private addLandmarks(): void {
-    this.cave = new CaveEntrance(this, this.state, {
-      onOpen: () => this.sleepUnder(SCENES.cave, { state: this.state }),
+    this.landmarks = new Landmarks(this, this.state, {
+      open: (key) => this.sleepUnder(key, { state: this.state }),
+      openShop: (keeper) => this.openShop(keeper),
       message: (text) => this.toast.show(text),
     });
-    this.house = new HouseDoor(this, () => this.sleepUnder(SCENES.house, { state: this.state }));
   }
 
   /** Bugatti ja vene (systems/vehicle-control.ts) sekä Venesataman venekauppa. */
@@ -296,8 +295,8 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /**
-   * Kauppa avautuu kartan päälle (kuten reppu), kun sankari on kauppiaan vieressä tai
-   * Venesatamassa (keeper = venekauppa).
+   * Kauppa avautuu kartan päälle (kuten reppu), kun sankari on kauppiaan vieressä,
+   * Venesatamassa (keeper = venekauppa) tai markkinapäivänä torilla (keeper = koju).
    */
   private openShop(keeper: ShopKeeperDef = MERCHANT): void {
     if (!this.leaving) {

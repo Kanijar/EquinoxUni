@@ -5,6 +5,7 @@ import { CAVE } from '../src/data/cave';
 import { DEV_GEAR_IDS } from '../src/data/dev-items';
 import { FISHING } from '../src/data/fishing';
 import { LIKE_SWORD_ID } from '../src/data/idea-items';
+import { MARKET } from '../src/data/market';
 import { MERCHANT } from '../src/data/merchant';
 
 // Saaren hirviöiden ja varusteiden sisältötestit.
@@ -28,6 +29,9 @@ const fished = new Set(
   ),
 );
 
+/** Markkinapäivien kojujen tavarat (data/market.ts). */
+const fromMarket = new Set(MARKET.stalls.flatMap((stall) => stall.stock));
+
 /** Peikkokuninkaan luolan kivestä vedettävä miekka (data/cave.ts). */
 const fromCave = new Set([CAVE.sword]);
 /** Ideaviestien palkinto parhaan idean tekijälle (logic/like-reward.ts). */
@@ -42,8 +46,8 @@ describe('saaren hirviöt ja varusteet', () => {
     expect(enemy?.drops?.some((drop) => gearIds.has(drop.item))).toBe(true);
   });
 
-  it('jokaisen varusteen voi saada viholliselta, palkintona, kauppiaalta, kalastamalla, luolasta, burgerista tai ideoista', () => {
-    const sources = [dropped, rewarded, sold, fished, fromCave, fromBurger, fromIdeas];
+  it('jokaisen varusteen voi saada viholliselta, palkintona, kauppiaalta, markkinoilta, kalastamalla, luolasta, burgerista tai ideoista', () => {
+    const sources = [dropped, rewarded, sold, fromMarket, fished, fromCave, fromBurger, fromIdeas];
     for (const id of gearIds) {
       expect(
         sources.some((source) => source.has(id)),
@@ -54,8 +58,8 @@ describe('saaren hirviöt ja varusteet', () => {
 
   it('dev-varusteita saa vain burgerista', () => {
     for (const id of fromBurger) {
-      const elsewhere = [dropped, rewarded, sold, fished, fromCave, fromIdeas].some((source) =>
-        source.has(id),
+      const elsewhere = [dropped, rewarded, sold, fromMarket, fished, fromCave, fromIdeas].some(
+        (source) => source.has(id),
       );
       expect(elsewhere, id).toBe(false);
     }

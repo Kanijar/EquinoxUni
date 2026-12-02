@@ -63,6 +63,7 @@ export const SCENES = {
   quests: 'quests',
   shop: 'shop',
   cave: 'cave',
+  market: 'market',
   house: 'house',
   ideas: 'ideas',
   map: 'map',

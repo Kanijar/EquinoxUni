@@ -70,3 +70,31 @@ export interface CoinRules {
   /** Satunnaisvaihtelu, esim. 0.25 = ±25 %. Vähintään yksi kolikko tulee aina. */
   readonly variance: number;
 }
+
+/**
+ * Markkinakoju (data/market.ts): yksi pelin hahmoista myy markkinoilla omia uusia tavaroitaan.
+ * Kauppa on sama kuin muilla kauppiailla (scenes/shop-scene.ts).
+ */
+export interface MarketStallDef extends ShopKeeperDef {
+  /** Kojun katoksen raitojen väri kartalla ja markkinanäkymässä (#rrggbb). */
+  readonly awning: string;
+}
+
+/**
+ * Markkinatori ja markkinapäivät (data/market.ts, säännöt logic/market.ts). Tori on kartalla
+ * paikassa x, y (ruutuina). Markkinat ovat auki openMs ja kiinni closedMs vuorotellen
+ * karttapeliaikaa, ja kierros alkaa auki-ajasta.
+ */
+export interface MarketDef extends MapPoint {
+  /** Kuinka monen ruudun päästä torin keskeltä (vaaka ja pysty) tori on "tässä". */
+  readonly reachX: number;
+  readonly reachY: number;
+  /** Kuinka kauan (ms karttapeliaikaa) markkinapäivä kestää. */
+  readonly openMs: number;
+  /** Kuinka kauan (ms) markkinat ovat kiinni ennen seuraavaa markkinapäivää. */
+  readonly closedMs: number;
+  /** Kojut järjestyksessä: kartalla kaksi riviä vasemmalta oikealle. */
+  readonly stalls: readonly MarketStallDef[];
+  /** Ääni, joka kuuluu markkinapäivän alkaessa (data/sounds.ts). */
+  readonly openSound: SoundId;
+}

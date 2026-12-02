@@ -501,6 +501,8 @@ export type { NpcDef, QuestDef, QuestGoal, QuestRewardDef } from './types-quests
 export type {
   CaveDef,
   CoinRules,
+  MarketDef,
+  MarketStallDef,
   MerchantDef,
   ShopKeeperDef,
   ShopRules,

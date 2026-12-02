@@ -1,6 +1,7 @@
 import type { EnemyDef, IsleDef, ItemDef, NpcDef, QuestDef, TownDef } from '../data/types';
 import { CAVE_ITEM_TEXTS_EN } from './en-cave';
 import { IDEA_ITEM_TEXTS_EN } from './en-ideas';
+import { MARKET_ITEM_TEXTS_EN } from './en-market';
 import {
   ISLE_ENEMY_NAMES_EN,
   ISLE_ITEM_TEXTS_EN,
@@ -125,6 +126,8 @@ export const ITEM_TEXTS_EN: Readonly<
   'dev-amulet': { name: 'Dev Amulet', description: 'The game makers’ star. The mightiest charm!' },
   'dev-crown': { name: 'Dev Crown', description: 'The game makers’ crown. The mightiest helmet!' },
   ...IDEA_ITEM_TEXTS_EN,
+  // Markkinapäivien tavarat (data/market-items.ts)
+  ...MARKET_ITEM_TEXTS_EN,
 };
 
 /** Tehtävän tekstit: nimi, tarjous (story) ja kiitos palautettaessa. */
