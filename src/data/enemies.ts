@@ -53,6 +53,7 @@ export const ENEMIES: readonly EnemyDef[] = [
     drops: [
       { item: 'potion', chance: 1 },
       { item: 'club', chance: 0.5 },
+      { item: 'horned-helmet', chance: 0.25 },
     ],
     // Peikko on vahva ja antaa paljon kokemusta, joten se palaa hitaammin (2 min).
     respawnMs: 120_000,
@@ -181,6 +182,7 @@ export const ENEMIES: readonly EnemyDef[] = [
     drops: [
       { item: 'dragon-sword', chance: 0.35 },
       { item: 'dragon-charm', chance: 0.35 },
+      { item: 'dragon-helmet', chance: 0.3 },
       { item: 'potion', chance: 1 },
       // Tehtäväesine: putoaa vain, kun Ossi Ketolan tehtävä Lohikäärmeen suomut on kesken.
       { item: 'dragon-scale', chance: 0.5, quest: 'dragon-scales' },

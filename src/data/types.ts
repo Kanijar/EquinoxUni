@@ -177,8 +177,8 @@ export interface DropDef {
 export type ItemKind =
   'heal' | 'gear' | 'key' | 'vehicle' | 'power' | 'tool' | 'bait' | 'food' | 'boat' | 'spell';
 
-/** Varustepaikka: jokaisessa paikassa voi olla yksi varuste kerrallaan. */
-export type GearSlot = 'hand' | 'body' | 'neck';
+/** Varustepaikka: jokaisessa paikassa voi olla yksi varuste kerrallaan (head = kypärä). */
+export type GearSlot = 'head' | 'hand' | 'body' | 'neck';
 
 /**
  * Arvo, jota varuste kasvattaa. Samat arvot kuin kykypisteillä (SkillStat):

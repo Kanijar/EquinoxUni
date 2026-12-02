@@ -4,6 +4,8 @@ import type {
   CharmLook,
   CharmShape,
   GearLook,
+  HelmetLook,
+  HelmetShape,
   WeaponLook,
   WeaponShape,
 } from './types-gear-look';
@@ -33,6 +35,13 @@ const charm = (chain: string, gem: string, shape: CharmShape = 'pendant'): Charm
   shape,
   chain,
   gem,
+});
+
+const helmet = (shape: HelmetShape, main: string, trim: string): HelmetLook => ({
+  slot: 'head',
+  shape,
+  main,
+  trim,
 });
 
 export const GEAR_LOOKS: Readonly<Record<string, GearLook>> = {
@@ -104,12 +113,21 @@ export const GEAR_LOOKS: Readonly<Record<string, GearLook>> = {
   'parrot-charm': charm('#ffd23f', '#e0303a'),
   'aurora-charm': charm('#c8d0dc', '#4fe0a0'),
   'dev-amulet': charm('#ffd23f', '#ff3fd8', 'star'),
+  // Päässä (data/helmet-items.ts)
+  'leather-cap': helmet('cap', '#8a5a2b', '#b07a40'),
+  'iron-helmet': helmet('helm', '#a8b0bc', '#6b7380'),
+  'horned-helmet': helmet('horned', '#8a8f99', '#f4f0e0'),
+  'steel-helmet': helmet('plumed', '#c9d2dc', '#2e6fd8'),
+  'dragon-helmet': helmet('horned', '#e0303a', '#ffd23f'),
+  'frost-helmet': helmet('spiked', '#a8d8f0', '#3fd0ff'),
+  'dev-crown': helmet('crown', '#ffd23f', '#ff3fd8'),
 };
 
 /** Arvatun ulkonäön oletukset, kun varusteella ei ole riviä GEAR_LOOKSissa. */
 export const GEAR_LOOK_FALLBACK = {
   weaponShape: 'sword' as WeaponShape,
   armorShape: 'plate' as ArmorShape,
+  helmetShape: 'helm' as HelmetShape,
   /** Aseen varsi (puu). */
   handle: '#7a5230',
   /** Väri, jos esineen kuvassa ei ole yhtään sopivaa väriä. */

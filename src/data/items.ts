@@ -1,6 +1,7 @@
 import { CAVE_ITEMS } from './cave-items';
 import { DEV_ITEMS } from './dev-items';
 import { FISHING_ITEMS } from './fishing-items';
+import { HELMET_ITEMS } from './helmet-items';
 import { MARKET_ITEMS } from './market-items';
 import { IDEA_ITEMS } from './idea-items';
 import { BOAT_ITEMS } from './boat-items';
@@ -9,7 +10,7 @@ import { MERCHANT_ITEMS } from './merchant-items';
 import type { GearSlot, ItemDef } from './types';
 
 // Esineet. Parannusjuoma juodaan taistelussa tai repusta. Varusteet (kind: 'gear')
-// laitetaan käyttöön repussa: yksi varuste kerrallaan kuhunkin paikkaan (käsi, vartalo, kaula).
+// laitetaan käyttöön repussa: yksi varuste kerrallaan kuhunkin paikkaan (pää, käsi, vartalo, kaula).
 // bonus lisätään pelaajan arvoihin, kun varuste on käytössä (logic/equipment.ts).
 // Viholliset pudottavat varusteita (EnemyDef.drops, data/enemies.ts).
 // price: hinta kolikkoina kulkevalla kauppiaalla, joka ostaa esineitä puoleen hintaan
@@ -255,6 +256,8 @@ export const ITEMS: readonly ItemDef[] = [
   },
   // --- Kulkevan kauppiaan tavarat (data/merchant-items.ts) ---
   ...MERCHANT_ITEMS,
+  // --- Kypärät: kauppiaalta ja vihollisilta (data/helmet-items.ts) ---
+  ...HELMET_ITEMS,
   // --- Kalastus: onki, madot, kalat ja Kalan suomupanssari (data/fishing-items.ts) ---
   ...FISHING_ITEMS,
   // --- Venekaupan veneet (data/boat-items.ts) ---
@@ -271,5 +274,8 @@ export const ITEMS: readonly ItemDef[] = [
   ...MARKET_ITEMS,
 ];
 
-/** Varustepaikat repussa tässä järjestyksessä: käsi (ase), vartalo (vaatteet), kaula (koru). */
-export const GEAR_SLOTS: readonly GearSlot[] = ['hand', 'body', 'neck'];
+/**
+ * Varustepaikat repussa tässä järjestyksessä: pää (kypärä), käsi (ase), vartalo (vaatteet)
+ * ja kaula (koru). Vanhoissa tallennuksissa kypäräpaikka on tyhjä (logic/save-validate.ts).
+ */
+export const GEAR_SLOTS: readonly GearSlot[] = ['head', 'hand', 'body', 'neck'];

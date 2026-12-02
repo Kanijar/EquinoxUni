@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import { SCENES, WORLD_VIEW } from '../config/game-config';
-import { getNpc } from '../data';
 import { Player } from '../entities/player';
 import { healItemCount } from '../logic/battle';
 import { bossHudText } from '../logic/boss';
@@ -12,10 +11,10 @@ import {
   unspentSkillPoints,
   type GameState,
 } from '../logic/game-state';
-import { recordQuestVisit } from '../logic/quest-log';
 import { npcNearby, npcMarker } from '../logic/quests';
 import { isSlowTerrain, speedFactorAt } from '../logic/terrain-speed';
-import { visitTown } from '../logic/town-visits';
+import { restAtTown } from '../logic/town-rest';
+import { lastVisitedTown } from '../logic/town-visits';
 import { length } from '../logic/vector';
 import { terrainAt } from '../logic/world-grid';
 import { AmbushWatch } from '../systems/ambush-watch';
@@ -35,12 +34,13 @@ import { buildWorldMap, getWorldGrid, showStairs, worldToTile } from '../systems
 import { heroStartPosition } from '../systems/start-position';
 import { BOAT_SHOP } from '../data/boat-shop';
 import { MERCHANT } from '../data/merchant';
-import type { NpcDef, ShopKeeperDef, TownDef } from '../data/types';
+import type { NpcDef, ShopKeeperDef } from '../data/types';
 import { TEXT } from '../i18n/text';
 import { Hud } from '../ui/hud';
 import { LeafRustle } from '../ui/leaf-rustle';
 import { Minimap } from '../ui/minimap';
 import { addBackpackButton } from '../ui/backpack-button';
+import { addLeaveButton } from '../ui/leave-button';
 import { coverScreen, revealScreen } from '../ui/screen-wipe';
 import { addPlayerCountLabel } from '../ui/player-count-label';
 import { BossPointer } from '../ui/boss-pointer';
@@ -51,6 +51,7 @@ import { TalkButton } from '../ui/talk-button';
 import { Toast } from '../ui/toast';
 import type { BackpackSceneData } from './backpack-scene';
 import type { BattleSceneData } from './battle-scene';
+import type { LeaveSceneData } from './leave-scene';
 import type { QuestSceneData } from './quest-scene';
 import type { SavesSceneData } from './saves-scene';
 import type { ShopSceneData } from './shop-scene';
@@ -73,6 +74,7 @@ import type { VictorySceneData } from './victory-scene';
 // takana Markkinatori, jossa markkinapäivinä kaikki hahmot paitsi Ossi myyvät uusia tavaroita
 // (systems/market-square.ts, kaikki kolme: systems/landmarks.ts).
 // Vasemmassa yläkulmassa on minikartta (ui/minimap.ts): napautus avaa ison kartan.
+// Minikartan alla POISTU-nappi avaa varmistuksen, joka tallentaa ja palaa alkuruutuun.
 // Tämä scene vain kokoaa osat.
 
 export interface WorldSceneData {
@@ -151,6 +153,7 @@ export class WorldScene extends Phaser.Scene {
       this.sleepUnder(SCENES.map, { state: this.state }),
     );
     addBackpackButton(this, () => this.openBackpack());
+    addLeaveButton(this, () => this.openLeave());
     this.toast = new Toast(this);
     this.addVehicles({ walk, sail });
     this.merchant = new MerchantWalker(this, this.state, {
@@ -188,7 +191,7 @@ export class WorldScene extends Phaser.Scene {
     this.state.position = position;
     const arrived = this.towns.update(position);
     if (arrived) {
-      this.rest(arrived);
+      this.toast.show(restAtTown(this.state, arrived));
     }
     const driveShown = this.vehicle.buttonShown;
     this.merchant.update(position, delta, driveShown);
@@ -257,20 +260,6 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /**
-   * Paikkakuntaan saapuessa elämä palautuu ja paikkakunta muistetaan (siellä herätään
-   * kaatumisen jälkeen). Käyttämättömistä kykypisteistä muistutetaan.
-   */
-  private rest(town: TownDef): void {
-    visitTown(this.state, town.id);
-    const points = unspentSkillPoints(this.state);
-    const reminder = points > 0 ? `\n${TEXT.world.skillPointsWaiting(points)}` : '';
-    const quests = recordQuestVisit(this.state.quests, town.id).map(
-      (quest) => `\n${TEXT.quests.readyReturn(TEXT.names.quest(quest).title, getNpc(quest.giver))}`,
-    );
-    this.toast.show(TEXT.world.rest(town) + quests.join('') + reminder);
-  }
-
-  /**
    * Tehtävänäkymä avautuu kartan päälle (kuten reppu), kun pelaaja on tehtävänantajan
    * paikkakunnassa. Kauempaa napautettuna kerrotaan, että pitää kävellä lähemmäs.
    */
@@ -324,6 +313,15 @@ export class WorldScene extends Phaser.Scene {
     });
     this.scene.sleep();
     this.scene.launch(key, data);
+  }
+
+  /** POISTU: varmistusnäkymä kartan päälle. Tallennuslistaan paikaksi viimeisin paikkakunta. */
+  private openLeave(): void {
+    if (!this.leaving) {
+      const place = TEXT.names.town(this.towns.town ?? lastVisitedTown(this.state));
+      const data: LeaveSceneData = { state: this.state, place };
+      this.sleepUnder(SCENES.leave, data);
+    }
   }
 
   private openSaves(): void {

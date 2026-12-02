@@ -24,6 +24,7 @@ import { FI_STAIRS } from './fi-stairs';
 import { FI_FISHING } from './fi-fishing';
 import { FI_HOUSE } from './fi-house';
 import { FI_IDEAS } from './fi-ideas';
+import { FI_LEAVE } from './fi-leave';
 import { FI_MAP } from './fi-map';
 import { FI_MARKET } from './fi-market';
 import type { Language } from './language';
@@ -230,7 +231,10 @@ export const FI = {
     bagEmpty: 'Reppu on tyhjä.',
     /** Repun sivunumero, esim. Sivu 2/3. */
     page: (page: number, count: number): string => `Sivu ${page}/${count}`,
-    slots: { hand: 'Käsi', body: 'Vartalo', neck: 'Koru' } satisfies Record<GearSlot, string>,
+    slots: { head: 'Kypärä', hand: 'Käsi', body: 'Vartalo', neck: 'Koru' } satisfies Record<
+      GearSlot,
+      string
+    >,
     emptySlot: 'tyhjä',
     count: (count: number): string => `×${count}`,
     hint: 'Napauta esinettä nähdäksesi, mitä se tekee.',
@@ -355,6 +359,8 @@ export const FI = {
   ideas: FI_IDEAS,
   /** Minikartta ja iso kartta (i18n/fi-map.ts). */
   map: FI_MAP,
+  /** Kartan POISTU-nappi ja poistumisnäkymä (i18n/fi-leave.ts). */
+  leave: FI_LEAVE,
   /** Loppuboss (data/boss.ts): peikkolaskuri, herääminen ja voitto (i18n/fi-boss.ts). */
   boss: FI_BOSS,
   /** Voittoruutu: loppuboss voitettu tai jokainen vihollinen voitettu. Peli jatkuu. */

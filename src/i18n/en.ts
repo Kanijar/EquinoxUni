@@ -10,6 +10,7 @@ import { EN_STAIRS } from './en-stairs';
 import { EN_FISHING } from './en-fishing';
 import { EN_HOUSE } from './en-house';
 import { EN_IDEAS } from './en-ideas';
+import { EN_LEAVE } from './en-leave';
 import { EN_MAP } from './en-map';
 import { EN_MARKET } from './en-market';
 import { LANGUAGE_NAMES, type Texts } from './fi';
@@ -194,7 +195,7 @@ export const EN: Texts = {
     bag: 'In the bag',
     bagEmpty: 'The backpack is empty.',
     page: (page: number, count: number): string => `Page ${page}/${count}`,
-    slots: { hand: 'Hand', body: 'Body', neck: 'Neck' },
+    slots: { head: 'Helmet', hand: 'Hand', body: 'Body', neck: 'Neck' },
     emptySlot: 'empty',
     count: (count: number): string => `×${count}`,
     hint: 'Tap an item to see what it does.',
@@ -281,6 +282,7 @@ export const EN: Texts = {
   market: EN_MARKET,
   ideas: EN_IDEAS,
   map: EN_MAP,
+  leave: EN_LEAVE,
   boss: {
     progress: (count: number, needed: number): string =>
       `Mountain trolls defeated ${count}/${needed}.`,

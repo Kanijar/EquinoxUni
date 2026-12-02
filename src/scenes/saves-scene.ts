@@ -15,6 +15,7 @@ import { deliverLikeReward } from '../logic/like-reward';
 import type { GameState } from '../logic/game-state';
 import { deleteSlot, listSlots, loadFromSlot, saveToSlot, slotNumbers } from '../logic/save-slots';
 import { browserStore } from '../systems/browser-storage';
+import { rememberSlot } from '../systems/game-slot';
 import { enterFullscreenLandscape } from '../systems/fullscreen';
 import { playSound } from '../systems/sound-fx';
 import { SaveSlotRow } from '../ui/save-slot-row';
@@ -95,6 +96,7 @@ export class SavesScene extends Phaser.Scene {
     const meta = { savedAt: Date.now(), place: this.current.place };
     const ok = saveToSlot(browserStore(), slot, this.current.state, meta);
     if (ok) {
+      rememberSlot(this.current.state, slot);
       playSound('save');
     }
     this.status.setText(ok ? TEXT.saves.saved(slot) : TEXT.saves.saveFailed);
@@ -108,6 +110,7 @@ export class SavesScene extends Phaser.Scene {
       this.refresh();
       return;
     }
+    rememberSlot(state, slot);
     enterFullscreenLandscape(this);
     const lines = [TEXT.saves.loaded];
     if (this.burger) {
