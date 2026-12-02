@@ -12,6 +12,7 @@ import { applyGear, ownsItem, type Equipped } from './equipment';
 import { newAppearance, type HeroAppearance } from './hero-look';
 import { newHeroId, type LeaderboardProgress } from './leaderboard';
 import type { FishingProgress } from './fishing-gear';
+import type { MarketProgress } from './market';
 import type { MerchantProgress } from './merchant-route';
 import { levelForXp } from './progression';
 import {
@@ -37,7 +38,7 @@ import { recordStairsVictory, type StairsNews, type StairsProgress } from './vol
 
 // Pelin eteneminen, joka säilyy kartan ja taistelun välillä: sankarin nimi ja ulkonäkö,
 // elämä, kokemus, kykypisteet, esineet ja varusteet, sijainti, voitetut viholliset ja niiden paluu
-// sekä tehtävät, kolikot, kulkevan kauppiaan paikka, tulivuoren rappuset, vene (saaret) ja
+// sekä tehtävät, kolikot, kulkevan kauppiaan paikka, markkinoiden kello (logic/market.ts), tulivuoren rappuset, vene (saaret) ja
 // luolan miekka (logic/cave.ts) sekä 10 parhaan listan sankaritunniste (logic/leaderboard.ts).
 // Tila tallennetaan selaimeen (logic/save-format.ts). Kun lisäät kentän, lisää se myös
 // tallennuksen tarkistukseen (logic/save-validate.ts), jotta vanhat tallennukset latautuvat.
@@ -48,6 +49,7 @@ export interface GameState
     CaveProgress,
     HeroAppearance,
     LeaderboardProgress,
+    MarketProgress,
     MerchantProgress,
     StairsProgress,
     FishingProgress,
@@ -119,6 +121,7 @@ export function createNewGame(startXp = 0): GameState {
     coins: PLAYER.startCoins,
     bonusSkillPoints: 0,
     merchantMs: 0,
+    marketMs: 0,
     stairSteps: 0,
     bait: null,
     sailing: false,

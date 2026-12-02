@@ -8,6 +8,7 @@ export const FI_MAP = {
   hero: 'Sinä',
   town: 'Kylä',
   cave: 'Luola',
+  market: 'Markkinatori',
   merchant: (name: string): string => `Kauppias ${name}`,
   /** Näkyy, kun kaikkia pieniä saaria ei ole vielä löydetty. */
   islesHint: 'Saaret ilmestyvät karttaan, kun löydät ne veneellä.',

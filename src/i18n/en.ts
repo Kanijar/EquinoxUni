@@ -12,6 +12,7 @@ import { EN_HOUSE } from './en-house';
 import { EN_IDEAS } from './en-ideas';
 import { EN_LEAVE } from './en-leave';
 import { EN_MAP } from './en-map';
+import { EN_MARKET } from './en-market';
 import { LANGUAGE_NAMES, type Texts } from './fi';
 
 // Kaikki pelaajalle näkyvät tekstit englanniksi. Avaimet ovat samat kuin i18n/fi.ts:ssä:
@@ -278,6 +279,7 @@ export const EN: Texts = {
   magic: EN_MAGIC,
   cave: EN_CAVE,
   house: EN_HOUSE,
+  market: EN_MARKET,
   ideas: EN_IDEAS,
   map: EN_MAP,
   leave: EN_LEAVE,
