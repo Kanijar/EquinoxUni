@@ -130,6 +130,35 @@ export const PARTICLE_BURSTS = {
     gravity: 60,
     angle: { min: 0, max: 360 },
   },
+  /** Miekan viilto osuu: teräksen kipinät lentävät iskun suuntaan. */
+  slash: {
+    count: 12,
+    colors: [0xffffff, 0xdfe8f4, 0xffe9a8],
+    speed: { min: 90, max: 220 },
+    lifeMs: 280,
+    size: 2,
+    gravity: 220,
+    angle: { min: -40, max: 40 },
+  },
+  /** Nuijan tai kirveen murskaisu: maasta sinkoutuvat pikselisirut. */
+  debris: {
+    count: 14,
+    colors: [0x8a6a4a, 0x6b5a48, 0xa8a8a8, 0x5a4a3a],
+    speed: { min: 90, max: 230 },
+    lifeMs: 560,
+    size: 3,
+    gravity: 560,
+    angle: { min: -165, max: -15 },
+  },
+  /** Sauvan taikapallo osuu: tähtöset sauvan väreissä (värit annetaan kutsussa). */
+  magic: {
+    count: 14,
+    colors: [0xffffff, 0xffd23f],
+    speed: { min: 40, max: 150 },
+    lifeMs: 380,
+    size: 2,
+    gravity: -20,
+  },
 } as const satisfies Record<string, ParticleBurstDef>;
 
 export type ParticleBurstId = keyof typeof PARTICLE_BURSTS;

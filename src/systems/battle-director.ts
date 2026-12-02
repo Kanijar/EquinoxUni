@@ -60,9 +60,15 @@ export class BattleDirector {
     });
   }
 
-  /** Palava vihollinen menettää elämää. Jos se kaatuu kesken vuoron, voitto näytetään vuoron jälkeen. */
+  /**
+   * Palava vihollinen menettää elämää. Jos se kaatuu kesken vuoron, voitto näytetään vuoron jälkeen.
+   * Palaminen alkaa vasta, kun tulipallo on osunut ja liekit näkyvät (pallo muodostuu ensin sauvan päähän).
+   */
   private tickBurn(): void {
     const { battle, view } = this.setup;
+    if (!view.burningShown) {
+      return;
+    }
     const tick = burnTick(battle);
     if (!tick) {
       return;

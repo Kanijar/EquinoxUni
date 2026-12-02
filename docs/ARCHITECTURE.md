@@ -139,6 +139,19 @@ scenes  →  systems / ui  →  entities  →  logic
   Ajastimet ovat `GameState.respawning`issa (tallentuvat), säännöt `logic/respawn.ts` (kello
   annetaan ulkoa), kartalle palautus `systems/map-encounters.ts`. `GameState.defeated` kertoo,
   ketkä on voitettu ainakin kerran; HUD näyttää vielä voittamattomien määrän.
+- **Aseiden iskut taistelussa:** jokainen asemuoto lyö omalla tavallaan (`data/weapon-strikes.ts`):
+  miekka viiltää ison kaaren (slash), nuija, vasara ja kirves murskaavat hypyn kautta paineaallon
+  ja pikselisirujen kera (smash), keihäs ja atrain pistävät pitkällä syöksyllä (thrust) ja sauva
+  ampuu päähänsä kasvavan taikapallon (magic). Ilman asetta sankari lyö nyrkillä kuten ennenkin.
+  Taistelussa sankari jaetaan kahteen kuvaan (`logic/weapon-strike.ts` `splitHeroWeapon`):
+  vartalo ja ase, jonka kuvaan siirretään myös käsi. Päällekkäin ne ovat täsmälleen sama kuva kuin
+  kartalla (testi `tests/weapon-strike.test.ts`), mutta ase voi kääntyä kahvansa ympäri ja nousta
+  (`ui/battle/hero-weapon.ts`, seuraa sankaria joka ruudunpäivityksellä). Loitsiessa sankari nostaa
+  aseensa ja loitsu muodostuu sen päähän ennen lentoa (`ui/battle/hero-attacks.ts`,
+  `ui/battle/magic-orb.ts`); palaminen alkaa vasta, kun tulipallo on osunut. Animaatiot
+  `ui/battle/weapon-strikes.ts` ja `strike-fx.ts`, ajat `config/strike-config.ts`, äänet
+  `data/strike-sounds.ts`. Isku on pelkkää näyttävyyttä: vahingot ja vuorot ovat ennallaan, ja
+  jokainen isku osuu alle 0,6 sekunnissa, ennen seuraavaa taisteluviestiä.
 - **Loppuboss:** Peikkokuningas (`data/boss.ts`, vihollisena `data/enemies.ts`) herää, kun
   pelaaja on voittanut viisi tunturipeikkoa (sama peikko voi olla mukana monta kertaa, koska
   peikot palaavat). Laskuri on `GameState.bossProgress`, ja HUD näyttää "Peikot 3/5". Herännyt
