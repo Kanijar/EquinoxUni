@@ -43,7 +43,12 @@ describe('aseiden iskut taistelussa', () => {
 
   it('vartalo ja ase päällekkäin näyttävät täsmälleen samalta kuin kartan sankari', () => {
     for (const gear of weapons) {
-      const equipped = { hand: gear.id, body: 'king-cloak', neck: 'tooth-necklace' };
+      const equipped = {
+        hand: gear.id,
+        body: 'king-cloak',
+        neck: 'tooth-necklace',
+        head: 'horned-helmet',
+      };
       const parts = splitHeroWeapon(hero, equipped);
       expect(parts, gear.id).not.toBeNull();
       if (parts) {
