@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
 import type { SpriteDef } from '../data/types';
+import { finalPixels } from '../logic/sprite-outline';
 
-// Muuttaa data/sprites.ts:n merkkiruudukot Phaserin tekstuureiksi.
+// Muuttaa data/sprites.ts:n merkkiruudukot Phaserin tekstuureiksi. Hahmot, viholliset ja esineet
+// saavat samalla automaattisen ääriviivan (logic/sprite-outline.ts, docs/GRAFIIKKA.md).
 // Kun oikeat PNG-kuvat tulevat, ne ladataan BootScenessä samoilla avaimilla.
 
 export function createSpriteTexture(
@@ -39,9 +41,8 @@ export function createStripTexture(
 }
 
 function drawSprite(ctx: CanvasRenderingContext2D, def: SpriteDef, offsetX: number): void {
-  def.rows.forEach((row, y) => {
-    [...row].forEach((char, x) => {
-      const color = def.palette[char];
+  finalPixels(def).forEach((row, y) => {
+    row.forEach((color, x) => {
       if (color) {
         ctx.fillStyle = color;
         ctx.fillRect(offsetX + x, y, 1, 1);
