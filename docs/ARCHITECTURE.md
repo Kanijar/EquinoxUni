@@ -274,6 +274,10 @@ scenes  →  systems / ui  →  entities  →  logic
   jolloin muuta koodia ei tarvitse muuttaa. Tyyli ja säännöt: `docs/GRAFIIKKA.md`. Hahmot,
   viholliset ja esineet saavat tekstuuria tehtäessä automaattisen ääriviivan
   (`logic/sprite-outline.ts`), jonka väri on oman väriportaan tummin sävy (`data/palette.ts`).
+  Kartalla jokaisesta maastosta on kolme kuvaversiota (`logic/tile-variants.ts`), ja maastojen
+  rajoille piirretään kaksi kerrosta rosoisia reunapaloja (`logic/tile-edges.ts`,
+  `systems/world-edges.ts`): `EDGE_PRIORITY`-listassa myöhempi maasto valuu aiemman päälle,
+  ja veteen tulee vaahtoviiva. Vesi ja laava liikkuvat (`systems/tile-animation.ts`).
 - **Reppu ja varusteet:** kartan REPPU-napista (oikea alakulma, aina näkyvissä) avautuu
   `BackpackScene` kartan päälle; kartta nukkuu (`scene.sleep`) ja herää samaan kohtaan.
   Varustepaikat: kypärä, käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.

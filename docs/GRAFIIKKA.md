@@ -24,6 +24,14 @@ harmaa, punainen, violetti, iho), kuusi sävyä kussakin tummimmasta vaaleimpaan
 Ääriviivaa ei piirretä karttaruutuihin (`tile-`), ikoneihin (`icon-`) eikä isoihin kartan
 rakennuksiin. Lista on `src/data/sprite-outline.ts`.
 
+## Kartan maastot
+
+- Jokaisesta maastosta tehdään automaattisesti kolme versiota: alkuperäinen, peilattu ja sivuttain
+  siirretty (`src/data/tile-edges.ts` `VARIANT_SHIFT`). Maastoruudun pitää siksi jatkua saumattomasti.
+- Maastojen rajoilla `EDGE_PRIORITY`-listassa myöhempi maasto valuu aiemman päälle rosoisena reunana.
+  Uusi maasto lisätään listaan oikeaan kohtaan.
+- Meri, järvet ja laava liikkuvat hitaasti sivuttain (`ANIMATED_TILES`).
+
 ## Mittakaava
 
 | Asia                        | Koko         |
