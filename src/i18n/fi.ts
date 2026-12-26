@@ -25,6 +25,7 @@ import { FI_FISHING } from './fi-fishing';
 import { FI_HOUSE } from './fi-house';
 import { FI_IDEAS } from './fi-ideas';
 import { FI_LEAVE } from './fi-leave';
+import { FI_RARITY } from './fi-rarity';
 import { FI_MAP } from './fi-map';
 import { FI_MARKET } from './fi-market';
 import type { Language } from './language';
@@ -364,6 +365,8 @@ export const FI = {
   map: FI_MAP,
   /** Kartan POISTU-nappi ja poistumisnäkymä (i18n/fi-leave.ts). */
   leave: FI_LEAVE,
+  /** Esineiden harvinaisuus (i18n/fi-rarity.ts). */
+  rarity: FI_RARITY,
   /** Loppuboss (data/boss.ts): peikkolaskuri, herääminen ja voitto (i18n/fi-boss.ts). */
   boss: FI_BOSS,
   /** Voittoruutu: loppuboss voitettu tai jokainen vihollinen voitettu. Peli jatkuu. */

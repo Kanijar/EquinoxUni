@@ -285,6 +285,8 @@ scenes  →  systems / ui  →  entities  →  logic
   sankarin kohdalta). Asetus "Valaistus" (täysi/kevyt/pois) on `Settings.lighting`.
   Taistelun tausta maalataan kolmeksi kerrokseksi (`ui/battle/backdrop-painter.ts`), jotka
   liukuvat alussa paikoilleen eri nopeuksilla. Yöllä alkanut taistelu saa tähdet (`isDark`).
+  Esineillä on harvinaisuus (`logic/rarity.ts`, varusteilla lisäyksistä laskettu), joka näkyy
+  repun ja kaupan ruudun hohteena ja nimen värinä.
 - **Reppu ja varusteet:** kartan REPPU-napista (oikea alakulma, aina näkyvissä) avautuu
   `BackpackScene` kartan päälle; kartta nukkuu (`scene.sleep`) ja herää samaan kohtaan.
   Varustepaikat: kypärä, käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.

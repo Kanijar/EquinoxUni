@@ -1,7 +1,8 @@
 import type Phaser from 'phaser';
-import { BACKPACK_VIEW, FONT } from '../config/game-config';
+import { BACKPACK_VIEW, COLORS, FONT } from '../config/game-config';
 import type { GearSlot, ItemDef } from '../data/types';
 import { TEXT } from '../i18n/text';
+import { itemRarity, rarityDef } from '../logic/rarity';
 import { ItemTile } from './item-tile';
 import { addLabel } from './title-text';
 
@@ -30,9 +31,10 @@ export class GearSlotRow {
 
   /** Näyttää paikan varusteen (null = paikka on tyhjä). */
   update(item: ItemDef | null, selected: boolean): void {
-    this.tile.setItem(item?.sprite ?? null);
+    this.tile.setItem(item?.sprite ?? null, 1, item && itemRarity(item));
     this.tile.setSelected(selected);
     this.nameText.setText(item ? TEXT.names.item(item) : TEXT.backpack.emptySlot);
     this.nameText.setAlpha(item ? 1 : EMPTY_ALPHA);
+    this.nameText.setColor(item ? rarityDef(itemRarity(item)).color : COLORS.text);
   }
 }
