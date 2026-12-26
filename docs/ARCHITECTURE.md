@@ -278,6 +278,8 @@ scenes  →  systems / ui  →  entities  →  logic
   rajoille piirretään kaksi kerrosta rosoisia reunapaloja (`logic/tile-edges.ts`,
   `systems/world-edges.ts`): `EDGE_PRIORITY`-listassa myöhempi maasto valuu aiemman päälle,
   ja veteen tulee vaahtoviiva. Vesi ja laava liikkuvat (`systems/tile-animation.ts`).
+  Sankari, viholliset ja hahmot kävelevät ja hengittävät kartalla: kuvat tehdään spritestä
+  (`logic/walk-frames.ts`, `systems/walk-animation.ts`), ja `entities/walk-animator.ts` vaihtaa niitä.
 - **Reppu ja varusteet:** kartan REPPU-napista (oikea alakulma, aina näkyvissä) avautuu
   `BackpackScene` kartan päälle; kartta nukkuu (`scene.sleep`) ja herää samaan kohtaan.
   Varustepaikat: kypärä, käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.

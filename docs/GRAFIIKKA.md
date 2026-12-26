@@ -32,6 +32,13 @@ rakennuksiin. Lista on `src/data/sprite-outline.ts`.
   Uusi maasto lisätään listaan oikeaan kohtaan.
 - Meri, järvet ja laava liikkuvat hitaasti sivuttain (`ANIMATED_TILES`).
 
+## Animaatiot
+
+Kartan hahmot saavat kävely- ja lepokuvat automaattisesti omasta spritestään
+(`src/logic/walk-frames.ts`): kävellessä alimmat 3 riviä (jalat) nousevat vuorotellen vasemmalta ja
+oikealta, ja paikallaan yläruumis painuu 1 px alas (hengitys). Piirrä siksi jalat spriten alimmille
+riveille ja jätä yläreunaan 1 px tyhjää.
+
 ## Mittakaava
 
 | Asia                        | Koko         |

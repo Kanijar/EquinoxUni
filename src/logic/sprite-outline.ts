@@ -19,7 +19,7 @@ const NEIGHBOURS = [
 
 /** Saako tämä sprite ääriviivan (data/sprite-outline.ts). */
 export function wantsOutline(id: string): boolean {
-  const baseId = id.split(/[+#]/)[0] ?? id;
+  const baseId = id.split(/[+#@~]/)[0] ?? id;
   if (OUTLINE_RULES.skipPrefixes.some((prefix) => baseId.startsWith(prefix))) {
     return false;
   }
