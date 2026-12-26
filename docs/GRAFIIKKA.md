@@ -47,6 +47,14 @@ riveille ja jätä yläreunaan 1 px tyhjää.
 - Asetus "Valaistus": TÄYSI (hämärä ja valot), KEVYT (vain hämärä) tai POIS (hitaat puhelimet).
 - Yö on vain tunnelmaa: se ei muuta vihollisia eikä pelisääntöjä.
 
+## Taistelu
+
+- Taistelun tausta on kolmena kerroksena (taivas, kukkulat, maa puineen), ja taistelun alussa
+  lähemmät kerrokset liukuvat paikoilleen eri nopeuksilla. Kukkulat keinuvat hitaasti
+  (`src/config/battle-config.ts` `BACKDROP_PARALLAX`, `src/ui/battle/backdrop.ts`).
+- Illalla ja yöllä alkanut taistelu saa tumman sävyn ja tuikkivat tähdet (`BATTLE_NIGHT`).
+- Vahinkoluvut lentävät kaaressa sivulle (`DAMAGE_NUMBERS`).
+
 ## Mittakaava
 
 | Asia                        | Koko         |

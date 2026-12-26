@@ -3,6 +3,29 @@
 // (data/battle-backdrops.ts ja data/battle-effects.ts). Napit ja viestien tahti: BATTLE_VIEW.
 
 /** Näyttämö: taistelijoiden jalkojen paikat ja hahmojen animaatiot. */
+/** Taustan kerrokset (ui/battle/backdrop.ts). Pikselit taustan pikseleinä (näytöllä × 2). */
+export const BACKDROP_PARALLAX = {
+  /** Kukkula- ja maakerros ovat näin paljon leveämpiä molemmilta reunoilta, jotta ne voivat liikkua. */
+  padPx: 12,
+  /** Taistelun alussa kerrokset liukuvat paikoilleen: lähempi kerros liikkuu enemmän. */
+  introMs: 900,
+  introShiftPx: { hills: 5, near: 11 },
+  /** Kukkulat keinuvat hitaasti edestakaisin. */
+  swayPx: 2,
+  swayMs: 7000,
+} as const;
+
+/** Yöllä tai illalla alkanut taistelu (logic/day-cycle.ts isDark): tumma sävy ja tähdet. */
+export const BATTLE_NIGHT = {
+  overlayAlpha: 0.38,
+  stars: 22,
+  /** Tähtien alue näytöllä (taivaan yläosa). */
+  starTop: 4,
+  starBottom: 76,
+  starColors: [0xffffff, 0xfff2b0, 0xcfe0ff],
+  twinkleMs: { min: 700, max: 1700 },
+} as const;
+
 export const BATTLE_STAGE = {
   /** Taivaan ja maan raja. */
   horizonY: 150,
@@ -133,8 +156,11 @@ export const ACTION_BUTTON = {
 
 /** Lentävät vahinkonumerot. */
 export const DAMAGE_NUMBERS = {
-  risePx: 26,
-  ms: 760,
+  risePx: 30,
+  ms: 820,
+  /** Kaari: osuus ajasta, jonka numero nousee, ja osuus noususta, jonka se putoaa takaisin. */
+  arcRiseShare: 0.45,
+  arcFallShare: 0.4,
   popScale: 1.6,
   popMs: 120,
   stroke: 4,

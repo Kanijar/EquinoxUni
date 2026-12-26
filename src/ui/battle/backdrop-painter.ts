@@ -3,8 +3,9 @@ import { createSeededRng, randomInt } from '../../logic/seeded-random';
 import { paintHouses, paintTrees } from './backdrop-props';
 import { fillDisc, type BackdropSize } from './pixel-draw';
 
-// Piirtää taistelun taustan pikseli kerrallaan canvasille: raidoitettu taivas,
-// aurinko, kukkulat tai tunturit, puurivi, mökit ja maa ruohotupsuineen.
+// Piirtää taistelun taustan pikseli kerrallaan canvasille kolmena kerroksena: raidoitettu
+// taivas ja aurinko, kukkulat tai tunturit, sekä maa puineen, mökkeineen ja ruohotupsuineen.
+// Kerrokset liikkuvat eri nopeuksilla (ui/battle/backdrop.ts), mikä antaa syvyyttä.
 // Tausta piirretään vain kerran ja tallennetaan kuvaksi, joten se ei maksa mitään
 // ruudunpäivityksessä. Satunnaisuus on toistettavaa: sama tausta näyttää aina samalta.
 
@@ -14,18 +15,38 @@ const SUN_HALO_ALPHA = 0.25;
 /** Tupsuja maassa: määrä taustan leveyttä kohti. */
 const SPECKLES_PER_PX = 0.4;
 
+/** Taustan kerrokset: taivas (paikallaan), kukkulat (keinuvat hitaasti) ja maa puineen. */
+export type BackdropLayer = 'far' | 'hills' | 'near';
+
 export function paintBackdrop(
   ctx: CanvasRenderingContext2D,
   def: BattleBackdropDef,
   size: BackdropSize,
+  layer: BackdropLayer,
 ): void {
   const rng = createSeededRng(SEED + def.id.length * 31 + def.sky.length);
-  paintBands(ctx, def.sky, { y: 0, height: size.horizon, width: size.width, grow: false });
-  if (def.aurora) {
-    paintAurora(ctx, def.aurora, size, rng);
+  if (layer === 'far') {
+    paintBands(ctx, def.sky, { y: 0, height: size.horizon, width: size.width, grow: false });
+    if (def.aurora) {
+      paintAurora(ctx, def.aurora, size, rng);
+    }
+    paintSun(ctx, def.sun);
+    return;
   }
-  paintSun(ctx, def.sun);
-  paintHills(ctx, def, size, rng);
+  if (layer === 'hills') {
+    paintHills(ctx, def, size, rng);
+    return;
+  }
+  paintNear(ctx, def, size, rng);
+}
+
+/** Maa, tie, mökit, puut ja ruohotupsut. */
+function paintNear(
+  ctx: CanvasRenderingContext2D,
+  def: BattleBackdropDef,
+  size: BackdropSize,
+  rng: () => number,
+): void {
   const groundHeight = size.height - size.horizon;
   paintBands(ctx, def.ground, {
     y: size.horizon,
