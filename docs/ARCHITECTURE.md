@@ -271,7 +271,9 @@ scenes  →  systems / ui  →  entities  →  logic
 - **Grafiikka:** aluksi spritet piirretään koodista merkkiruudukoina (`data/sprites.ts`),
   jolloin tekoäly voi tehdä uuden hahmon heti. Myöhemmin oikeat PNG-kuvat (esim. Aseprite tai
   Piskel) laitetaan `public/assets/`-kansioon ja ladataan BootScenessä **samalla avaimella**,
-  jolloin muuta koodia ei tarvitse muuttaa.
+  jolloin muuta koodia ei tarvitse muuttaa. Tyyli ja säännöt: `docs/GRAFIIKKA.md`. Hahmot,
+  viholliset ja esineet saavat tekstuuria tehtäessä automaattisen ääriviivan
+  (`logic/sprite-outline.ts`), jonka väri on oman väriportaan tummin sävy (`data/palette.ts`).
 - **Reppu ja varusteet:** kartan REPPU-napista (oikea alakulma, aina näkyvissä) avautuu
   `BackpackScene` kartan päälle; kartta nukkuu (`scene.sleep`) ja herää samaan kohtaan.
   Varustepaikat: kypärä, käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.
