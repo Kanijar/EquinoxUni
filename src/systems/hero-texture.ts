@@ -6,6 +6,7 @@ import { dressHero } from '../logic/hero-gear';
 import { driverSprite, heroSprite, type HeroAppearance } from '../logic/hero-look';
 import { splitHeroWeapon, type WeaponArt } from '../logic/weapon-strike';
 import { createSpriteTexture } from './sprite-textures';
+import { createWalkTextures } from './walk-animation';
 
 // Sankarin tekstuuri pelaajan valitsemalla ulkonäöllä (logic/hero-look.ts).
 // Tekstuuri piirretään ensimmäisellä kerralla, ja sama ulkonäkö käyttää samaa avainta,
@@ -18,6 +19,7 @@ type Look = Pick<HeroAppearance, 'look' | 'eyeColor'> & { readonly equipped?: Eq
 export function heroTexture(textures: Phaser.Textures.TextureManager, hero: Look): string {
   const def = dressHero(heroSprite(hero.look, hero.eyeColor), hero.equipped ?? {});
   createSpriteTexture(textures, def);
+  createWalkTextures(textures, def);
   return def.id;
 }
 

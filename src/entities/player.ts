@@ -1,11 +1,13 @@
 import type Phaser from 'phaser';
 import type { Vec2 } from '../logic/vector';
+import { WalkAnimator } from './walk-animator';
 
 // Pelaajahahmo kartalla. Ei syötteenkäsittelyä (se on systems/controls.ts:ssä)
 // eikä taisteluarvoja (ne ovat logic/game-state.ts:ssä).
 
 export class Player {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
+  private readonly walk: WalkAnimator;
 
   constructor(
     scene: Phaser.Scene,
@@ -16,15 +18,19 @@ export class Player {
     this.sprite = scene.physics.add.sprite(position.x, position.y, texture);
     this.sprite.setCollideWorldBounds(true).setDepth(10);
     this.sprite.body?.setSize(10, 10).setOffset(3, 6);
+    this.walk = new WalkAnimator(this.sprite);
   }
 
   get position(): Vec2 {
     return { x: this.sprite.x, y: this.sprite.y };
   }
 
-  /** Vaihtaa kuvan, esim. sankari Bugattin ratissa (systems/vehicle-control.ts). */
-  setTexture(texture: string): void {
-    this.sprite.setTexture(texture);
+  /**
+   * Vaihtaa kuvan, esim. sankari Bugattin ratissa (systems/vehicle-control.ts).
+   * animated = false kulkuneuvossa: autolla ja veneellä ei ole kävelykuvia.
+   */
+  setTexture(texture: string, animated = true): void {
+    this.walk.setBase(texture, animated);
   }
 
   /**
@@ -37,5 +43,6 @@ export class Player {
     if (direction.x !== 0) {
       this.sprite.setFlipX(direction.x < 0);
     }
+    this.walk.update(direction.x !== 0 || direction.y !== 0, this.sprite.scene.time.now);
   }
 }

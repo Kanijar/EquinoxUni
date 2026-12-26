@@ -105,6 +105,7 @@ export class VehicleControl {
       vehicleSprite
         ? driverTexture(textures, vehicleSprite, this.state.look)
         : heroTexture(textures, this.state),
+      vehicleSprite === null,
     );
   }
 }

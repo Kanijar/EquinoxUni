@@ -9,6 +9,8 @@ import { npcMarker } from '../logic/quests';
 import type { Vec2 } from '../logic/vector';
 import { pointTile, townTile } from '../logic/world-grid';
 import { tileToWorld } from './world-map';
+import { WALK_FRAMES } from '../data/walk-frames';
+import { WalkAnimator } from '../entities/walk-animator';
 
 // Tehtävänantajat kartalla: paikkakunnan talon vieressä (Jussi Ketola) tai omassa paikassaan
 // (Ossi Ketola tulivuoren kraatterissa). Pään päällä
@@ -40,6 +42,13 @@ export class NpcMarkers {
     const { x, y } = npcPosition(npc, offsetX, offsetY);
     const sprite = scene.add.image(x, y, npc.sprite).setDepth(depth).setInteractive();
     sprite.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => onTap(npc));
+    // Hahmo hengittää paikallaan (entities/walk-animator.ts), kukin omassa tahdissaan.
+    const walk = new WalkAnimator(sprite, x + y);
+    scene.time.addEvent({
+      delay: WALK_FRAMES.idleMs / 2,
+      loop: true,
+      callback: () => walk.update(false, scene.time.now),
+    });
     const mark = scene.add
       .text(x, y + markerOffsetY, '', {
         fontFamily: FONT.family,

@@ -3,6 +3,7 @@ import { WORLD_VIEW } from '../config/game-config';
 import type { EnemyDef } from '../data/types';
 import { decideIntent } from '../logic/enemy-ai';
 import type { Vec2 } from '../logic/vector';
+import { WalkAnimator } from './walk-animator';
 
 /** Törmäyslaatikko jalkojen kohdalla: leveys, korkeus ja etäisyys spriten alareunasta. */
 const BODY = { width: 12, height: 9, bottomGap: 2 } as const;
@@ -12,6 +13,7 @@ const BODY = { width: 12, height: 9, bottomGap: 2 } as const;
 
 export class Enemy {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
+  private readonly walk: WalkAnimator;
 
   constructor(
     scene: Phaser.Scene,
@@ -26,6 +28,8 @@ export class Enemy {
     this.sprite.body
       ?.setSize(BODY.width, BODY.height)
       .setOffset((width - BODY.width) / 2, height - BODY.height - BODY.bottomGap);
+    // Vaihe sijainnista, jotta viholliset eivät hengitä samaan tahtiin.
+    this.walk = new WalkAnimator(this.sprite, position.x + position.y);
   }
 
   get position(): Vec2 {
@@ -47,9 +51,11 @@ export class Enemy {
       const speed = this.def.stats.speed;
       this.sprite.setVelocity(intent.direction.x * speed, intent.direction.y * speed);
       this.sprite.setFlipX(intent.direction.x > 0);
+      this.walk.update(true, this.sprite.scene.time.now);
       return false;
     }
     this.sprite.setVelocity(0, 0);
+    this.walk.update(false, this.sprite.scene.time.now);
     return active && intent.kind === 'attack';
   }
 }
