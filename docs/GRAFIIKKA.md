@@ -55,6 +55,24 @@ riveille ja jätä yläreunaan 1 px tyhjää.
 - Illalla ja yöllä alkanut taistelu saa tumman sävyn ja tuikkivat tähdet (`BATTLE_NIGHT`).
 - Vahinkoluvut lentävät kaaressa sivulle (`DAMAGE_NUMBERS`).
 
+## Harvinaisuus ja napit
+
+| Harvinaisuus  | Väri                  | Esimerkki                   |
+| ------------- | --------------------- | --------------------------- |
+| tavallinen    | valkoinen `#e8e8e8`   | Puukko, Parannusjuoma       |
+| hyvä          | vihreä `#6fd66f`      | Kivivasara, tehtäväesineet  |
+| harvinainen   | sininen `#5fa8ff`     | Lohikäärmemiekka            |
+| eeppinen      | violetti `#c07aff`    | Kristallihaarniska, loitsut |
+| legendaarinen | oranssi `#ffa040`     | Excalibur, Kuninkaan viitta |
+| dev           | sateenkaari `#ff5fd2` | Dev-varusteet               |
+
+- Varusteen harvinaisuus lasketaan sen lisäyksistä (`src/data/rarity.ts`), joten uusi varuste saa sen
+  itse. Poikkeukset (tarinan palkinnot) ovat `RARITY_OVERRIDES`-listassa.
+- Repussa harvinaisen esineen ruutu hohtaa sen värillä, ja legendaarinen ja dev sykkivät. Nimi näkyy
+  värillisenä harvinaisuuden kanssa.
+- Napeissa on kaksisävyinen kehys (valo ylhäällä, varjo alhaalla) ja kullanväriset kulmanastat
+  (`BUTTON_FRAME`).
+
 ## Mittakaava
 
 | Asia                        | Koko         |

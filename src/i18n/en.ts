@@ -11,6 +11,7 @@ import { EN_FISHING } from './en-fishing';
 import { EN_HOUSE } from './en-house';
 import { EN_IDEAS } from './en-ideas';
 import { EN_LEAVE } from './en-leave';
+import { EN_RARITY } from './en-rarity';
 import { EN_MAP } from './en-map';
 import { EN_MARKET } from './en-market';
 import { LANGUAGE_NAMES, type Texts } from './fi';
@@ -285,6 +286,7 @@ export const EN: Texts = {
   ideas: EN_IDEAS,
   map: EN_MAP,
   leave: EN_LEAVE,
+  rarity: EN_RARITY,
   boss: {
     progress: (count: number, needed: number): string =>
       `Mountain trolls defeated ${count}/${needed}.`,

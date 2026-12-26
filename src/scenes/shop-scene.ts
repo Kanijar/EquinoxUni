@@ -22,6 +22,7 @@ import {
   type ShopEntry,
   type ShopMode,
 } from '../logic/shop';
+import { itemRarity } from '../logic/rarity';
 import { playSound } from '../systems/sound-fx';
 import { BagPager } from '../ui/bag-pager';
 import { ComingSoonButton } from '../ui/coming-soon-button';
@@ -238,7 +239,7 @@ export class ShopScene extends Phaser.Scene {
 
   /** Ruudussa esineen kuva ja ostopuolella hinta, myyntipuolella määrä. */
   private showTile(tile: ItemTile, entry: ShopEntry | undefined): void {
-    tile.setItem(entry?.item.sprite ?? null, entry?.count ?? 0);
+    tile.setItem(entry?.item.sprite ?? null, entry?.count ?? 0, entry && itemRarity(entry.item));
     tile.setVisible(entry !== undefined);
     tile.setSelected(entry !== undefined && entry.item.id === this.selected);
     if (entry && this.mode === 'buy') {
@@ -262,6 +263,7 @@ export class ShopScene extends Phaser.Scene {
     const label = this.mode === 'buy' ? TEXT.shop.buyButton : TEXT.shop.sellButton;
     return {
       name: TEXT.names.item(item),
+      rarity: itemRarity(item),
       text: this.message ?? TEXT.names.itemDescription(item),
       detail: block ? this.blockText(block, item) : itemDetail(item, this.mode, this.magic()),
       action: this.armed === id ? TEXT.shop.confirm : label(price ?? 0),

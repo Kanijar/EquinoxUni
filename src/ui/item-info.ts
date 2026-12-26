@@ -1,5 +1,8 @@
 import type Phaser from 'phaser';
 import { BACKPACK_VIEW, COLORS, FONT, GAME_WIDTH } from '../config/game-config';
+import type { RarityId } from '../data/rarity';
+import { TEXT } from '../i18n/text';
+import { rarityDef } from '../logic/rarity';
 import { TextButton } from './text-button';
 import { addLabel } from './title-text';
 
@@ -8,6 +11,8 @@ import { addLabel } from './title-text';
 
 export interface ItemInfoContent {
   readonly name: string;
+  /** Valitun esineen harvinaisuus: nimi värjätään ja sana lisätään perään (data/rarity.ts). */
+  readonly rarity?: RarityId;
   readonly text: string;
   /** Varusteen lisäykset tai muu lisätieto (keltaisella). */
   readonly detail: string;
@@ -40,7 +45,12 @@ export class ItemInfo {
   }
 
   update(content: ItemInfoContent): void {
-    this.name.setText(content.name);
+    const rarity = content.rarity;
+    this.name
+      .setText(
+        rarity ? TEXT.rarity.nameWith(content.name, TEXT.rarity.names[rarity]) : content.name,
+      )
+      .setColor(rarity ? rarityDef(rarity).color : COLORS.text);
     this.text.setText(content.text);
     this.detail.setText(content.detail);
     this.button.setVisible(content.action !== null);

@@ -25,6 +25,7 @@ import { clampPage, pageCount, pageItems, pageOfIndex, turnPage } from '../logic
 import { bagItems, findGear } from '../logic/equipment';
 import { chooseBait } from '../logic/fishing-gear';
 import { playerStats, type GameState } from '../logic/game-state';
+import { itemRarity } from '../logic/rarity';
 import { heroTexture } from '../systems/hero-texture';
 import { BagPager } from '../ui/bag-pager';
 import { fishingDetail, isBaitInUse } from '../ui/fishing-detail';
@@ -218,7 +219,7 @@ export class BackpackScene extends Phaser.Scene {
     const items = this.pageEntries();
     this.bagTiles.forEach((tile, index) => {
       const entry = items[index];
-      tile.setItem(entry?.item.sprite ?? null, entry?.count ?? 0);
+      tile.setItem(entry?.item.sprite ?? null, entry?.count ?? 0, entry && itemRarity(entry.item));
       tile.setVisible(entry !== undefined);
       tile.setSelected(selected?.kind === 'bag' && selected.itemId === entry?.item.id);
     });
@@ -236,6 +237,7 @@ export class BackpackScene extends Phaser.Scene {
     const action = selectionAction(this.state, selection);
     return {
       name: TEXT.names.item(item),
+      rarity: itemRarity(item),
       text: this.message ?? TEXT.names.itemDescription(item),
       ...this.actionInfo(item, action),
     };

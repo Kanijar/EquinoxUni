@@ -79,6 +79,19 @@ export const BUTTON = {
   confirmMs: 3000,
 } as const;
 
+/** Nappien kaksisävyinen kehys ja kulmakoristeet (ui/text-button.ts, docs/GRAFIIKKA.md). */
+export const BUTTON_FRAME = {
+  /** Valoraita napin sisäreunassa ylhäällä ja vasemmalla (valo tulee vasemmalta ylhäältä). */
+  highlight: 0x5b7cc4,
+  /** Varjoraita alhaalla ja oikealla. */
+  shadow: 0x141c30,
+  /** Kulmakoristeet: pienet kullanväriset nastat napin kulmissa. */
+  stud: 0xe0c080,
+  studPx: 2,
+  /** Kehyksen paksuus (valkoinen reunus), jonka sisäpuolelle raidat tulevat. */
+  borderPx: 2,
+} as const;
+
 /** Alkuruudun (päävalikko) asetukset. */
 export const MENU_VIEW = {
   titleY: 30,
