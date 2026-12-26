@@ -22,6 +22,7 @@ import type { BoatColliders } from '../systems/boat-control';
 import { BoatDock } from '../systems/boat-dock';
 import { heroTexture } from '../systems/hero-texture';
 import { Controls } from '../systems/controls';
+import { DayLight } from '../systems/day-light';
 import { FishingControl } from '../systems/fishing-control';
 import { Landmarks } from '../systems/landmarks';
 import { MapEncounters } from '../systems/map-encounters';
@@ -137,6 +138,7 @@ export class WorldScene extends Phaser.Scene {
     const walk = this.physics.add.collider(this.player.sprite, built.layer);
     const sail = this.physics.add.collider(this.player.sprite, built.seaLayer);
     this.leaves = new LeafRustle(this, this.player.sprite);
+    new DayLight(this, getWorldGrid(), this.player.sprite);
     this.encounters = new MapEncounters(this, this.state, built.layer);
     this.ambushes = new AmbushWatch(getWorldGrid());
     this.towns = new TownTracker(start);

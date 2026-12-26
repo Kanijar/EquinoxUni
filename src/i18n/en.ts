@@ -110,6 +110,8 @@ export const EN: Texts = {
     more: '+',
     language: 'Language',
     languageNames: LANGUAGE_NAMES,
+    lighting: 'Lighting',
+    lightingModes: { full: 'FULL', low: 'LOW', off: 'OFF' },
     back: 'BACK',
   },
   saves: {

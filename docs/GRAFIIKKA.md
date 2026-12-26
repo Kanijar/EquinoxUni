@@ -39,6 +39,14 @@ Kartan hahmot saavat kävely- ja lepokuvat automaattisesti omasta spritestään
 oikealta, ja paikallaan yläruumis painuu 1 px alas (hengitys). Piirrä siksi jalat spriten alimmille
 riveille ja jätä yläreunaan 1 px tyhjää.
 
+## Vuorokausi ja valot
+
+- Vuorokausi kestää 12 minuuttia kellon mukaan: päivä 7 min, ilta 1 min, yö 3 min, aamu 1 min
+  (`src/data/day-cycle.ts`). Kaikilla pelaajilla on sama aika.
+- Yöllä kirkkaus on vähintään 55 %. Kylät, laava ja sankari valaisevat ympäristöään.
+- Asetus "Valaistus": TÄYSI (hämärä ja valot), KEVYT (vain hämärä) tai POIS (hitaat puhelimet).
+- Yö on vain tunnelmaa: se ei muuta vihollisia eikä pelisääntöjä.
+
 ## Mittakaava
 
 | Asia                        | Koko         |

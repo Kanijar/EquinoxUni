@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
-import { BUTTON, GAME_HEIGHT, GAME_WIDTH, SCENES, SETTINGS_VIEW } from '../config/game-config';
+import { BUTTON, SCENES, SETTINGS_VIEW } from '../config/game-config';
 import { TEXT } from '../i18n/text';
 import type { Language } from '../i18n/language';
 import {
   canStep,
   chooseLanguage,
+  nextLighting,
   stepSetting,
   toggleMute,
   type AdjustableSetting,
@@ -16,7 +17,8 @@ import { SettingRow } from '../ui/setting-row';
 import { TextButton } from '../ui/text-button';
 import { addLabel, addTitle } from '../ui/title-text';
 
-// Asetukset: valon määrä (kirkkaus), äänenvoimakkuus, äänet päälle/pois ja kieli.
+// Asetukset: valon määrä (kirkkaus), äänenvoimakkuus, äänet päälle/pois, kieli ja kartan
+// valaistus (täysi, kevyt, pois). TAKAISIN on vasemmassa yläkulmassa, jotta rivit mahtuvat.
 // Muutos näkyy ja kuuluu heti, ja se tallentuu selaimeen (systems/game-settings.ts).
 
 /** Säädettävät asetukset. Nimi haetaan vasta piirrettäessä, jotta se on valitulla kielellä. */
@@ -31,6 +33,7 @@ const ADJUSTABLE: readonly {
 export class SettingsScene extends Phaser.Scene {
   private rows: { readonly key: AdjustableSetting; readonly row: SettingRow }[] = [];
   private soundToggle!: TextButton;
+  private lightingToggle!: TextButton;
 
   constructor() {
     super(SCENES.settings);
@@ -62,15 +65,32 @@ export class SettingsScene extends Phaser.Scene {
       selected: currentSettings().language,
       onChoose: (language) => this.changeLanguage(language),
     });
+    this.lightingToggle = this.addToggleRow(toggleY + 2 * rowGap, TEXT.settings.lighting, () =>
+      this.change(nextLighting(currentSettings())),
+    );
     new TextButton(this, {
-      x: GAME_WIDTH - BUTTON.margin - backButtonWidth / 2,
-      y: GAME_HEIGHT - BUTTON.margin - BUTTON.height / 2,
+      x: BUTTON.margin + backButtonWidth / 2,
+      y: BUTTON.margin + BUTTON.height / 2,
       width: backButtonWidth,
       height: BUTTON.height,
       label: TEXT.settings.back,
       onTap: () => this.scene.start(SCENES.menu),
     });
     this.refresh(currentSettings());
+  }
+
+  /** Rivi, jossa on nimi ja yksi leveä nappi (esim. valaistus TÄYSI/KEVYT/POIS). */
+  private addToggleRow(y: number, label: string, onTap: () => void): TextButton {
+    const { labelX, lessX, moreX, toggleWidth } = SETTINGS_VIEW;
+    addLabel(this, { x: labelX, y, text: label });
+    return new TextButton(this, {
+      x: (lessX + moreX) / 2,
+      y,
+      width: toggleWidth,
+      height: BUTTON.height,
+      label: '',
+      onTap,
+    });
   }
 
   private change(next: Settings): void {
@@ -94,5 +114,6 @@ export class SettingsScene extends Phaser.Scene {
       );
     }
     this.soundToggle.setLabel(settings.muted ? TEXT.settings.soundOff : TEXT.settings.soundOn);
+    this.lightingToggle.setLabel(TEXT.settings.lightingModes[settings.lighting]);
   }
 }

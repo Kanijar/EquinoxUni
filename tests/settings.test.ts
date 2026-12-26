@@ -12,6 +12,7 @@ import {
   saveSettings,
   stepSetting,
   toggleMute,
+  nextLighting,
 } from '../src/logic/settings';
 
 describe('asetukset', () => {
@@ -42,7 +43,13 @@ describe('asetukset', () => {
 
   it('asetukset säilyvät varastossa', () => {
     const store = new MemoryStore();
-    const settings = { brightness: 80, volume: 30, muted: true, language: 'en' as const };
+    const settings = {
+      brightness: 80,
+      volume: 30,
+      muted: true,
+      language: 'en' as const,
+      lighting: 'low' as const,
+    };
     expect(saveSettings(store, settings)).toBe(true);
     expect(loadSettings(store)).toEqual(settings);
   });
@@ -55,6 +62,7 @@ describe('asetukset', () => {
       volume: SETTING_RANGES.volume.max,
       muted: false,
       language: 'fi',
+      lighting: 'full',
     });
     expect(decodeSettings('{"brightness":83}').brightness).toBe(80);
   });
@@ -76,5 +84,15 @@ describe('asetukset', () => {
 
   it('asetusten avain ei ole sama kuin tallennusten', () => {
     expect(STORAGE_KEYS.settings.startsWith(STORAGE_KEYS.saveSlotPrefix)).toBe(false);
+  });
+
+  it('valaistus vaihtuu täysi → kevyt → pois → täysi ja tuntematon arvo on täysi', () => {
+    const full = defaultSettings();
+    expect(full.lighting).toBe('full');
+    const low = nextLighting(full);
+    expect(low.lighting).toBe('low');
+    expect(nextLighting(nextLighting(low)).lighting).toBe('full');
+    expect(decodeSettings('{"lighting":"disko"}').lighting).toBe('full');
+    expect(decodeSettings('{"lighting":"off"}').lighting).toBe('off');
   });
 });

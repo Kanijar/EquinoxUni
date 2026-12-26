@@ -280,6 +280,9 @@ scenes  →  systems / ui  →  entities  →  logic
   ja veteen tulee vaahtoviiva. Vesi ja laava liikkuvat (`systems/tile-animation.ts`).
   Sankari, viholliset ja hahmot kävelevät ja hengittävät kartalla: kuvat tehdään spritestä
   (`logic/walk-frames.ts`, `systems/walk-animation.ts`), ja `entities/walk-animator.ts` vaihtaa niitä.
+  Vuorokausi (12 min kellon mukaan, `logic/day-cycle.ts`) tummentaa kartan illalla ja yöllä
+  valokerroksella (`systems/day-light.ts`, RenderTexture, josta pyyhitään valot kylien, laavan ja
+  sankarin kohdalta). Asetus "Valaistus" (täysi/kevyt/pois) on `Settings.lighting`.
 - **Reppu ja varusteet:** kartan REPPU-napista (oikea alakulma, aina näkyvissä) avautuu
   `BackpackScene` kartan päälle; kartta nukkuu (`scene.sleep`) ja herää samaan kohtaan.
   Varustepaikat: kypärä, käsi, vartalo ja koru (`GEAR_SLOTS`, `data/items.ts`), yksi varuste per paikka.
