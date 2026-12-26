@@ -2,15 +2,22 @@ import type Phaser from 'phaser';
 import { TILE_SIZE } from '../config/game-config';
 import { getSprite, TERRAINS, WORLD } from '../data';
 import type { TerrainId } from '../data/types';
+import { TILE_VARIANTS } from '../data/tile-edges';
 import { isSailable } from '../logic/sailing';
+import { tileVariant } from '../logic/tile-edges';
+import { terrainVariants } from '../logic/tile-variants';
 import { buildWorldGrid, nearestWalkable, nearestWhere, type WorldGrid } from '../logic/world-grid';
 import type { Vec2 } from '../logic/vector';
 import { withStairs } from '../logic/volcano-stairs';
 import { createStripTexture } from './sprite-textures';
+import { startTileAnimation } from './tile-animation';
+import { addEdgeLayers } from './world-edges';
 
 // Piirtää saaren kartan tilemapiksi ja asettaa meren, järvet ja laavan esteiksi. Veneelle
 // (logic/sailing.ts) tehdään toinen, näkymätön kerros, jossa kaikki muu kuin meri on estettä.
 // Tulivuoren rappusten askelmat (logic/volcano-stairs.ts) lisätään karttaan, kun se avataan.
+// Jokaisesta maastosta on kolme kuvaversiota (logic/tile-variants.ts), ja maastojen rajoille
+// piirretään pehmeät reunat (systems/world-edges.ts). Vesi ja laava liikkuvat (tile-animation.ts).
 
 const TILESET_KEY = 'world-tiles';
 
@@ -42,7 +49,7 @@ export function createWorldTileset(textures: Phaser.Textures.TextureManager): vo
   createStripTexture(
     textures,
     TILESET_KEY,
-    TERRAINS.map((terrain) => getSprite(terrain.sprite)),
+    TERRAINS.flatMap((terrain) => terrainVariants(terrain.id, getSprite(terrain.sprite))),
   );
 }
 
@@ -56,11 +63,15 @@ export interface BuiltWorld {
 }
 
 export function buildWorldMap(scene: Phaser.Scene, grid: WorldGrid): BuiltWorld {
-  const data = grid.cells.map((row) => row.map(terrainIndex));
+  const data = grid.cells.map((row, y) =>
+    row.map((id, x) => terrainIndex(id) * TILE_VARIANTS + tileVariant(x, y)),
+  );
   const layer = createLayer(scene, data);
-  layer.setCollision(TERRAINS.filter((t) => !t.walkable).map((t) => terrainIndex(t.id)));
+  layer.setCollision(tileIndices(TERRAINS.filter((t) => !t.walkable).map((t) => t.id)));
+  addEdgeLayers(scene, grid);
+  startTileAnimation(scene, TILESET_KEY);
   const seaLayer = createLayer(scene, data).setVisible(false);
-  seaLayer.setCollision(TERRAINS.filter((t) => t.id !== 'sea').map((t) => terrainIndex(t.id)));
+  seaLayer.setCollision(tileIndices(TERRAINS.filter((t) => t.id !== 'sea').map((t) => t.id)));
   const widthPx = grid.width * TILE_SIZE;
   const heightPx = grid.height * TILE_SIZE;
   scene.physics.world.setBounds(0, 0, widthPx, heightPx);
@@ -108,6 +119,16 @@ export function sailablePosition(grid: WorldGrid, pos: Vec2): Vec2 | null {
 /** Pikselikoordinaatti → ruutu. */
 export function worldToTile(pos: Vec2): Vec2 {
   return { x: Math.floor(pos.x / TILE_SIZE), y: Math.floor(pos.y / TILE_SIZE) };
+}
+
+/** Maastojen kaikkien kuvaversioiden numerot karttaruutujen kuvassa. */
+function tileIndices(ids: readonly TerrainId[]): number[] {
+  return ids.flatMap((id) =>
+    Array.from(
+      { length: TILE_VARIANTS },
+      (_, variant) => terrainIndex(id) * TILE_VARIANTS + variant,
+    ),
+  );
 }
 
 function terrainIndex(id: TerrainId): number {

@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import PhaserLib from 'phaser';
 import type { SpriteDef } from '../data/types';
 import { finalPixels } from '../logic/sprite-outline';
 
@@ -49,4 +50,25 @@ function drawSprite(ctx: CanvasRenderingContext2D, def: SpriteDef, offsetX: numb
       }
     });
   });
+}
+
+/**
+ * Piirtää yhden kuvan uudelleen vierekkäisten kuvien nauhaan (esim. liikkuva vesi
+ * karttaruutujen kuvassa). Ei tee mitään, jos nauhaa ei ole.
+ */
+export function redrawStripTile(
+  textures: Phaser.Textures.TextureManager,
+  key: string,
+  def: SpriteDef,
+  index: number,
+): void {
+  const texture = textures.exists(key) ? textures.get(key) : null;
+  if (!(texture instanceof PhaserLib.Textures.CanvasTexture)) {
+    return;
+  }
+  const size = def.rows.length;
+  const ctx = texture.getContext();
+  ctx.clearRect(index * size, 0, size, size);
+  drawSprite(ctx, def, index * size);
+  texture.refresh();
 }
