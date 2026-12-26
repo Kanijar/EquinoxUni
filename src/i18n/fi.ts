@@ -133,6 +133,9 @@ export const FI = {
     /** Kielivalinta: napit SUOMI ja ENGLISH (LANGUAGE_NAMES). */
     language: 'Kieli',
     languageNames: LANGUAGE_NAMES,
+    /** Kartan valot ja varjot (illan ja yön pimeys, kylien valot). */
+    lighting: 'Valaistus',
+    lightingModes: { full: 'TÄYSI', low: 'KEVYT', off: 'POIS' },
     back: 'TAKAISIN',
   },
   saves: {

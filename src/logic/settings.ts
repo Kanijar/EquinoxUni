@@ -2,7 +2,7 @@ import { SETTING_RANGES, STORAGE_KEYS, type SettingRange } from '../config/persi
 import { DEFAULT_LANGUAGE, parseLanguage, type Language } from '../i18n/language';
 import { parseJson, safeRead, safeWrite, type KeyValueStore } from './key-value-store';
 
-// Pelaajan asetukset: valon määrä (kirkkaus), äänet ja kieli. Säilyvät selaimessa.
+// Pelaajan asetukset: valon määrä (kirkkaus), äänet, kieli ja kartan valaistus. Säilyvät selaimessa.
 // Asetukset ovat erillään tallennuksista, joten kielen vaihto ei koske tallennettuja pelejä.
 
 export interface Settings {
@@ -13,6 +13,21 @@ export interface Settings {
   readonly muted: boolean;
   /** Pelin kieli: suomi tai englanti. */
   readonly language: Language;
+  /** Kartan valaistus: täysi (valot ja varjot), kevyt (vain hämärä) tai pois (hitaat puhelimet). */
+  readonly lighting: Lighting;
+}
+
+export const LIGHTING_MODES = ['full', 'low', 'off'] as const;
+export type Lighting = (typeof LIGHTING_MODES)[number];
+
+function parseLighting(value: unknown): Lighting {
+  return LIGHTING_MODES.find((mode) => mode === value) ?? 'full';
+}
+
+/** Vaihtaa valaistuksen seuraavaan: täysi → kevyt → pois → täysi. */
+export function nextLighting(settings: Settings): Settings {
+  const index = LIGHTING_MODES.indexOf(settings.lighting);
+  return { ...settings, lighting: LIGHTING_MODES[(index + 1) % LIGHTING_MODES.length] ?? 'full' };
 }
 
 export type AdjustableSetting = keyof typeof SETTING_RANGES;
@@ -23,6 +38,7 @@ export function defaultSettings(): Settings {
     volume: SETTING_RANGES.volume.initial,
     muted: false,
     language: DEFAULT_LANGUAGE,
+    lighting: 'full',
   };
 }
 
@@ -49,6 +65,7 @@ export function decodeSettings(text: string | null): Settings {
     volume: readNumber(record['volume'], SETTING_RANGES.volume),
     muted: record['muted'] === true,
     language: parseLanguage(record['language']),
+    lighting: parseLighting(record['lighting']),
   };
 }
 
